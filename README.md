@@ -6,11 +6,12 @@ Versión mínima funcional: **un solo `index.html`** (frontend) + **3 archivos `
 
 ```
 09_Hablemos_de_Artropodos/
-├── index.html                  # Formulario completo (HTML + CSS + JS)
+├── index.html                  # Formulario + consulta de inscripción (HTML + CSS + JS)
 ├── .gitignore                  # Ignora backend_appscript/
 └── backend_appscript/          # Copiar a Apps Script (no subir a git público)
     ├── Code.gs                 # doPost/doGet, config, despacho
     ├── Registro.gs             # Validación y registro
+    ├── Consulta.gs             # Consulta por documento de identificación
     └── Utilidades.gs           # Hoja, encabezados, guardado en Sheets
 ```
 
@@ -73,6 +74,10 @@ El backend crea/valida la hoja `Inscripciones` con estos encabezados:
 `ID, Fecha, Apellidos y nombres, Documento de identificación, Correo electrónico, Afiliación, Procedencia, Rol, Estado`
 
 No se guardan comprobantes ni vouchers.
+
+## Consulta
+
+`index.html` incluye una sección "Consultar inscripción". Envía `POST` con `{ "tipo": "Consulta", "documento": "..." }` al mismo `API_URL`. El backend busca la última fila cuyo documento coincida (acepta el número o el formato guardado, ej. `DNI: 12345678`).
 
 ## Prueba local del frontend
 

@@ -82,7 +82,20 @@
     }
     .btn-sec:hover { background: #eff6ff; }
     .invalid { border-color: #dc2626 !important; background: #fff7f7; }
-    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .field.full { grid-column: auto; } }
+    .separador { margin: 28px 0; border: 0; border-top: 1px solid var(--border); }
+    .consulta { margin-top: 8px; }
+    .consulta h2 { margin: 0 0 6px; font-size: 1.3rem; color: #0f172a; }
+    .consulta p { margin: 0 0 14px; color: var(--muted); font-size: .95rem; }
+    .consulta-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
+    .consulta-row button { width: auto; min-width: 140px; }
+    .resultado-consulta { display: none; margin-top: 14px; padding: 14px; border-radius: 8px; border: 1px solid var(--border); background: #f8fafc; }
+    .resultado-consulta.visible { display: block; }
+    .resultado-consulta.ok { border-color: #bfdbfe; background: #eff6ff; }
+    .resultado-consulta.no { border-color: #fecaca; background: #fff7f7; }
+    .resultado-consulta h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .resultado-consulta ul { margin: 0; padding-left: 18px; }
+    .resultado-consulta li { margin: 4px 0; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .field.full { grid-column: auto; } .consulta-row { grid-template-columns: 1fr; } .consulta-row button { width: 100%; } }
   </style>
 </head>
 <body>
@@ -172,6 +185,25 @@
           <div id="mensaje" aria-live="polite"></div>
         </div>
       </form>
+
+      <hr class="separador">
+
+      <section class="consulta" aria-labelledby="titulo-consulta">
+        <h2 id="titulo-consulta">Consultar inscripción</h2>
+        <p>Ingresa tu documento de identificación para verificar si tu inscripción está registrada.</p>
+        <form id="form-consulta" novalidate>
+          <div class="consulta-row">
+            <div class="field" style="margin-bottom:0;">
+              <label for="consulta-documento">Documento de identificación</label>
+              <input id="consulta-documento" type="text" required placeholder="Ej.: DNI: 12345678 o 12345678">
+              <div class="help">Puedes ingresar el número o el formato guardado (ej. DNI: 12345678).</div>
+            </div>
+            <button type="submit" id="btn-consultar">Consultar</button>
+          </div>
+          <div id="mensaje-consulta" aria-live="polite"></div>
+        </form>
+        <div id="resultado-consulta" class="resultado-consulta"></div>
+      </section>
     </div>
   </div>
 
@@ -310,6 +342,16 @@
       form.style.display = '';
     });
 
+    async function enviarApi(payload) {
+      const resp = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!resp.ok) throw new Error('Error de red: ' + resp.status);
+      return await resp.json();
+    }
+
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       setMensaje('', '');
@@ -332,16 +374,10 @@
           rol: rolValor
         };
 
-        const resp = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(datos)
-        });
-        if (!resp.ok) throw new Error('Error de red: ' + resp.status);
-        const resultado = await resp.json();
+        const resultado = await enviarApi(datos);
         if (!resultado.ok) throw new Error(resultado.mensaje || 'No se pudo registrar la inscripción.');
 
-        document.getElementById('texto-exito').textContent = resultado.mensaje || 'Hemos recibido tu inscripción. Queda pendiente de verificación.';
+        document.getElementById('texto-exito').textContent = resultado.mensaje || 'Tu inscripción fue registrada correctamente.';
         form.style.display = 'none';
         exito.classList.add('visible');
       } catch (err) {
@@ -349,6 +385,68 @@
       } finally {
         btnEnviar.disabled = false;
         btnEnviar.textContent = 'Enviar inscripción';
+      }
+    });
+
+    const formConsulta = document.getElementById('form-consulta');
+    const inputConsulta = document.getElementById('consulta-documento');
+    const btnConsultar = document.getElementById('btn-consultar');
+    const mensajeConsulta = document.getElementById('mensaje-consulta');
+    const resultadoConsulta = document.getElementById('resultado-consulta');
+
+    function setMensajeConsulta(texto, tipo) {
+      mensajeConsulta.textContent = texto || '';
+      mensajeConsulta.className = tipo || '';
+      mensajeConsulta.style.marginTop = '10px';
+      mensajeConsulta.style.fontSize = '.95rem';
+      mensajeConsulta.style.color = tipo === 'error' ? '#b91c1c' : (tipo === 'ok' ? '#166534' : '');
+    }
+
+    function mostrarResultadoConsulta(data) {
+      resultadoConsulta.className = 'resultado-consulta visible ' + (data.encontrado ? 'ok' : 'no');
+      if (!data.encontrado) {
+        resultadoConsulta.innerHTML = '<h3>No se encontró inscripción</h3><p style="margin:0;color:#5f6b7a;">No hay un registro con ese documento. Verifica el número o formato.</p>';
+        return;
+      }
+      const items = [
+        ['Nombre', data.nombres || '—'],
+        ['Documento', data.documento || '—'],
+        ['Afiliación', data.afiliacion || '—'],
+        ['Rol', data.rol || '—'],
+        ['Estado', data.estado || 'Registrado']
+      ];
+      resultadoConsulta.innerHTML = '<h3>Inscripción encontrada</h3><ul>' + items.map(function (it) {
+        return '<li><strong>' + it[0] + ':</strong> ' + String(it[1]).replace(/</g, '&lt;') + '</li>';
+      }).join('') + '</ul>';
+    }
+
+    formConsulta.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      setMensajeConsulta('', '');
+      resultadoConsulta.className = 'resultado-consulta';
+      resultadoConsulta.innerHTML = '';
+      inputConsulta.classList.remove('invalid');
+
+      const doc = inputConsulta.value.trim();
+      if (!doc) {
+        inputConsulta.classList.add('invalid');
+        setMensajeConsulta('Ingresa tu documento de identificación.', 'error');
+        inputConsulta.focus();
+        return;
+      }
+
+      btnConsultar.disabled = true;
+      btnConsultar.textContent = 'Consultando...';
+      try {
+        const data = await enviarApi({ tipo: 'Consulta', documento: doc });
+        if (!data.ok) throw new Error(data.mensaje || 'No se pudo consultar.');
+        setMensajeConsulta('', '');
+        mostrarResultadoConsulta(data);
+      } catch (err) {
+        setMensajeConsulta('Error: ' + err.message, 'error');
+      } finally {
+        btnConsultar.disabled = false;
+        btnConsultar.textContent = 'Consultar';
       }
     });
   </script>
