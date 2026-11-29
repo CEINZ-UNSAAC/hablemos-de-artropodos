@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hablemos de Artrópodos · Inscripción</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5f6b7a;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --border: #dbe4ee;
+      --danger: #b91c1c;
+      --success: #166534;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    }
+    h1 { margin: 0 0 4px; font-size: 1.8rem; color: #0f172a; }
+    .subtitle { margin: 0 0 24px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { margin-bottom: 16px; }
+    .field.full { grid-column: 1 / -1; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: .95rem; }
+    input, select, button {
+      width: 100%;
+      font: inherit;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    input:focus, select:focus {
+      outline: 2px solid rgba(29,78,216,.18);
+      border-color: var(--primary);
+    }
+    .help { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+    .hidden { display: none; }
+    .actions { margin-top: 8px; }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: var(--primary-dark); }
+    button:disabled { opacity: .65; cursor: wait; }
+    #mensaje { margin-top: 12px; font-size: .95rem; min-height: 1.4em; }
+    #mensaje.error { color: var(--danger); }
+    #mensaje.ok { color: var(--success); }
+    .exito { display: none; padding: 16px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; }
+    .exito.visible { display: block; }
+    .exito h2 { margin: 0 0 8px; font-size: 1.2rem; color: #1e40af; }
+    .exito p { margin: 0 0 12px; }
+    .btn-sec {
+      width: auto;
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      font-weight: 600;
+    }
+    .btn-sec:hover { background: #eff6ff; }
+    .invalid { border-color: #dc2626 !important; background: #fff7f7; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .field.full { grid-column: auto; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Hablemos de Artrópodos</h1>
+      <p class="subtitle">Formulario de inscripción</p>
+
+      <div id="pantalla-exito" class="exito">
+        <h2>Inscripción registrada</h2>
+        <p id="texto-exito">Hemos recibido tu inscripción. Queda pendiente de verificación por la organización.</p>
+        <button type="button" class="btn-sec" id="btn-otra">Registrar otra inscripción</button>
+      </div>
+
+      <form id="form-inscripcion" novalidate>
+        <div class="field">
+          <label for="apellidosNombres">Apellidos y nombres</label>
+          <input id="apellidosNombres" name="apellidosNombres" type="text" required autocomplete="name" placeholder="Ej.: García López, Juan Carlos">
+          <div class="help">Escribe con mayúsculas y minúsculas intercaladas (Ej.: García López, Juan Carlos).</div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="documento">Documento de identificación</label>
+            <input id="documento" name="documento" type="text" required placeholder="DNI, pasaporte u otro">
+          </div>
+          <div class="field">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" required autocomplete="email" placeholder="correo@ejemplo.com">
+          </div>
+          <div class="field">
+            <label for="afiliacion">Afiliación (institución)</label>
+            <input id="afiliacion" name="afiliacion" type="text" required placeholder="Universidad, instituto, organización...">
+          </div>
+          <div class="field">
+            <label for="procedencia">Procedencia (país)</label>
+            <input id="procedencia" name="procedencia" type="text" required placeholder="Ej.: Perú">
+          </div>
+          <div class="field">
+            <label for="rol">Rol / ocupación</label>
+            <select id="rol" name="rol" required>
+              <option value="">Seleccione</option>
+              <option value="Docente">Docente</option>
+              <option value="Estudiante">Estudiante</option>
+              <option value="Investigador">Investigador</option>
+              <option value="Profesional">Profesional</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          <div class="field hidden" id="campo-otro-rol">
+            <label for="otroRol">Especifique su rol</label>
+            <input id="otroRol" name="otroRol" type="text" placeholder="Especifique">
+          </div>
+          <div class="field full">
+            <label for="voucher">Comprobante de pago</label>
+            <input id="voucher" name="voucher" type="file" accept="image/*,application/pdf" required>
+            <div class="help">Sube una imagen o PDF de tu comprobante.</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="btn-enviar">Enviar inscripción</button>
+          <div id="mensaje" aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Reemplaza con la URL /exec de tu Web App de Google Apps Script.
+    const API_URL = 'REEMPLAZAR_CON_URL_WEB_APP_APPS_SCRIPT';
+
+    const form = document.getElementById('form-inscripcion');
+    const mensaje = document.getElementById('mensaje');
+    const btnEnviar = document.getElementById('btn-enviar');
+    const exito = document.getElementById('pantalla-exito');
+    const rol = document.getElementById('rol');
+    const campoOtroRol = document.getElementById('campo-otro-rol');
+    const otroRol = document.getElementById('otroRol');
+
+    function actualizarRol() {
+      const esOtro = rol.value === 'Otro';
+      campoOtroRol.classList.toggle('hidden', !esOtro);
+      otroRol.required = esOtro;
+      if (!esOtro) otroRol.value = '';
+    }
+    rol.addEventListener('change', actualizarRol);
+    actualizarRol();
+
+    function setMensaje(texto, tipo) {
+      mensaje.textContent = texto || '';
+      mensaje.className = tipo || '';
+    }
+
+    function validar() {
+      let primero = null;
+      form.querySelectorAll('input, select').forEach(function (el) {
+        if (el.closest('.hidden')) { el.classList.remove('invalid'); return; }
+        const vacio = el.hasAttribute('required') && !String(el.value || '').trim();
+        const invalidoTipo = !vacio && el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+        const fileVacio = el.type === 'file' && el.required && !(el.files && el.files[0]);
+        const malo = vacio || invalidoTipo || fileVacio;
+        el.classList.toggle('invalid', !!malo);
+        if (malo && !primero) primero = el;
+      });
+      if (primero) { primero.focus(); return false; }
+      return true;
+    }
+
+    form.addEventListener('input', function (e) {
+      if (e.target.classList.contains('invalid') && String(e.target.value || '').trim()) {
+        e.target.classList.remove('invalid');
+      }
+    });
+
+    function leerArchivoComoBase64(archivo) {
+      return new Promise(function (resolve, reject) {
+        const lector = new FileReader();
+        lector.onload = function () { resolve(lector.result); };
+        lector.onerror = reject;
+        lector.readAsDataURL(archivo);
+      });
+    }
+
+    document.getElementById('btn-otra').addEventListener('click', function () {
+      form.reset();
+      actualizarRol();
+      setMensaje('', '');
+      form.querySelectorAll('.invalid').forEach(function (el) { el.classList.remove('invalid'); });
+      exito.classList.remove('visible');
+      form.style.display = '';
+    });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      setMensaje('', '');
+      if (!validar()) {
+        setMensaje('Completa los campos obligatorios marcados en rojo.', 'error');
+        return;
+      }
+
+      const archivo = document.getElementById('voucher').files[0];
+      if (!archivo) return;
+      const okTipo = (archivo.type && archivo.type.indexOf('image/') === 0) || archivo.type === 'application/pdf';
+      if (!okTipo) {
+        setMensaje('El comprobante debe ser una imagen o un PDF.', 'error');
+        return;
+      }
+
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = 'Enviando...';
+      try {
+        const voucherBase64 = await leerArchivoComoBase64(archivo);
+        const rolValor = rol.value === 'Otro' ? otroRol.value.trim() : rol.value;
+        const datos = {
+          tipo: 'Participante',
+          apellidosNombres: document.getElementById('apellidosNombres').value.trim(),
+          dni: document.getElementById('documento').value.trim(),
+          correo: document.getElementById('correo').value.trim(),
+          afiliacion: document.getElementById('afiliacion').value.trim(),
+          procedencia: document.getElementById('procedencia').value.trim(),
+          rol: rolValor,
+          voucherBase64: voucherBase64,
+          voucherNombre: archivo.name
+        };
+
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(datos)
+        });
+        if (!resp.ok) throw new Error('Error de red: ' + resp.status);
+        const resultado = await resp.json();
+        if (!resultado.ok) throw new Error(resultado.mensaje || 'No se pudo registrar la inscripción.');
+
+        document.getElementById('texto-exito').textContent = resultado.mensaje || 'Hemos recibido tu inscripción. Queda pendiente de verificación.';
+        form.style.display = 'none';
+        exito.classList.add('visible');
+      } catch (err) {
+        setMensaje('Error: ' + err.message, 'error');
+      } finally {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = 'Enviar inscripción';
+      }
+    });
+  </script>
+</body>
+</html>
