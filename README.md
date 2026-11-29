@@ -1,6 +1,6 @@
 # Hablemos de Artrópodos — Inscripción
 
-Versión mínima funcional: **un solo `index.html`** (frontend) + **3 archivos `.gs`** (backend en Google Apps Script).
+Versión mínima funcional: **un solo `index.html`** (frontend) + **4 archivos `.gs`** (backend en Google Apps Script).
 
 ## Archivos
 
@@ -32,13 +32,11 @@ En el formulario se muestra la nota: **se requiere un mínimo de 80% de asistenc
 
 ### Frontend (`index.html`)
 
-En el `<script>`, cambia:
+En el `<script>`, configura la URL `/exec` de tu Web App de Apps Script:
 
 ```js
-const API_URL = 'REEMPLAZAR_CON_URL_WEB_APP_APPS_SCRIPT';
+const API_URL = 'https://script.google.com/macros/s/.../exec';
 ```
-
-por la URL `/exec` de tu Web App de Apps Script.
 
 ### Backend (`backend_appscript/Code.gs`)
 
@@ -47,7 +45,7 @@ Configura:
 ```js
 const CONFIG = {
   NOMBRE_EVENTO: 'Hablemos de Artrópodos',
-  SPREADSHEET_ID: 'REEMPLAZAR_CON_SPREADSHEET_ID',
+  SPREADSHEET_ID: 'REEMPLAZAR_CON_ID_DE_GOOGLE_SHEET',
   NOMBRE_HOJA: 'Inscripciones'
 };
 ```
@@ -59,7 +57,7 @@ const CONFIG = {
 ## Despliegue del backend
 
 1. Abre el proyecto de Apps Script.
-2. Copia/pega `Code.gs`, `Registro.gs`, `Utilidades.gs`.
+2. Copia/pega `Code.gs`, `Registro.gs`, `Consulta.gs`, `Utilidades.gs`.
 3. Rellena `SPREADSHEET_ID` en `Code.gs`.
 4. Despliega como **Web App**.
    - Ejecutar como: tu cuenta.
