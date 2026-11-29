@@ -107,8 +107,23 @@
 
         <div class="grid">
           <div class="field">
-            <label for="documento">Documento de identificación</label>
-            <input id="documento" name="documento" type="text" required placeholder="DNI, pasaporte u otro">
+            <label for="tipoDocumento">Tipo de documento</label>
+            <select id="tipoDocumento" name="tipoDocumento" required>
+              <option value="">Seleccione</option>
+              <option value="DNI" selected>DNI</option>
+              <option value="Carnet de extranjería">Carnet de extranjería</option>
+              <option value="Pasaporte">Pasaporte</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          <div class="field hidden" id="campo-otro-documento">
+            <label for="otroDocumento">Especifique el documento</label>
+            <input id="otroDocumento" name="otroDocumento" type="text" placeholder="Ej.: Cédula, documento nacional...">
+          </div>
+          <div class="field">
+            <label for="numeroDocumento">Número de documento</label>
+            <input id="numeroDocumento" name="numeroDocumento" type="text" required inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="8 dígitos">
+            <div class="help" id="ayuda-documento">DNI: debe tener exactamente 8 dígitos.</div>
           </div>
           <div class="field">
             <label for="correo">Correo electrónico</label>
@@ -116,7 +131,20 @@
           </div>
           <div class="field">
             <label for="afiliacion">Afiliación (institución)</label>
-            <input id="afiliacion" name="afiliacion" type="text" required placeholder="Universidad, instituto, organización...">
+            <select id="afiliacion" name="afiliacion" required>
+              <option value="">Seleccione</option>
+              <option value="UNSAAC" selected>UNSAAC</option>
+              <option value="Universidad Andina del Cusco">Universidad Andina del Cusco</option>
+              <option value="Universidad Tecnológica de los Andes">Universidad Tecnológica de los Andes</option>
+              <option value="Universidad Continental">Universidad Continental</option>
+              <option value="Universidad Global del Cusco">Universidad Global del Cusco</option>
+              <option value="Universidad Nacional Intercultural de Quillabamba">Universidad Nacional Intercultural de Quillabamba</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          <div class="field hidden" id="campo-otra-afiliacion">
+            <label for="otraAfiliacion">Especifique la afiliación</label>
+            <input id="otraAfiliacion" name="otraAfiliacion" type="text" placeholder="Universidad, instituto, organización...">
           </div>
           <div class="field">
             <label for="procedencia">Procedencia (país)</label>
@@ -137,7 +165,6 @@
             <label for="otroRol">Especifique su rol</label>
             <input id="otroRol" name="otroRol" type="text" placeholder="Especifique">
           </div>
-
         </div>
 
         <div class="actions">
@@ -159,6 +186,14 @@
     const rol = document.getElementById('rol');
     const campoOtroRol = document.getElementById('campo-otro-rol');
     const otroRol = document.getElementById('otroRol');
+    const tipoDocumento = document.getElementById('tipoDocumento');
+    const campoOtroDocumento = document.getElementById('campo-otro-documento');
+    const otroDocumento = document.getElementById('otroDocumento');
+    const numeroDocumento = document.getElementById('numeroDocumento');
+    const ayudaDocumento = document.getElementById('ayuda-documento');
+    const afiliacion = document.getElementById('afiliacion');
+    const campoOtraAfiliacion = document.getElementById('campo-otra-afiliacion');
+    const otraAfiliacion = document.getElementById('otraAfiliacion');
 
     function actualizarRol() {
       const esOtro = rol.value === 'Otro';
@@ -166,38 +201,109 @@
       otroRol.required = esOtro;
       if (!esOtro) otroRol.value = '';
     }
+
+    function actualizarDocumento() {
+      const tipo = tipoDocumento.value;
+      const esOtro = tipo === 'Otro';
+      campoOtroDocumento.classList.toggle('hidden', !esOtro);
+      otroDocumento.required = esOtro;
+      if (!esOtro) otroDocumento.value = '';
+
+      if (tipo === 'DNI') {
+        numeroDocumento.required = true;
+        numeroDocumento.maxLength = 8;
+        numeroDocumento.pattern = '[0-9]{8}';
+        numeroDocumento.inputMode = 'numeric';
+        numeroDocumento.placeholder = '8 dígitos';
+        ayudaDocumento.textContent = 'DNI: debe tener exactamente 8 dígitos.';
+      } else {
+        numeroDocumento.required = true;
+        numeroDocumento.removeAttribute('maxLength');
+        numeroDocumento.removeAttribute('pattern');
+        numeroDocumento.inputMode = 'text';
+        numeroDocumento.placeholder = 'Número de documento';
+        ayudaDocumento.textContent = esOtro
+          ? 'Ingresa el número del documento especificado.'
+          : 'Ingresa el número del documento seleccionado.';
+      }
+    }
+
+    function actualizarAfiliacion() {
+      const esOtro = afiliacion.value === 'Otro';
+      campoOtraAfiliacion.classList.toggle('hidden', !esOtro);
+      otraAfiliacion.required = esOtro;
+      if (!esOtro) otraAfiliacion.value = '';
+    }
+
     rol.addEventListener('change', actualizarRol);
+    tipoDocumento.addEventListener('change', actualizarDocumento);
+    afiliacion.addEventListener('change', actualizarAfiliacion);
     actualizarRol();
+    actualizarDocumento();
+    actualizarAfiliacion();
 
     function setMensaje(texto, tipo) {
       mensaje.textContent = texto || '';
       mensaje.className = tipo || '';
     }
 
+    function marcarInvalido(el, malo) {
+      el.classList.toggle('invalid', !!malo);
+      return !!malo;
+    }
+
     function validar() {
       let primero = null;
-      form.querySelectorAll('input, select').forEach(function (el) {
-        if (el.closest('.hidden')) { el.classList.remove('invalid'); return; }
-        const vacio = el.hasAttribute('required') && !String(el.value || '').trim();
-        const invalidoTipo = !vacio && el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
-        const fileVacio = el.type === 'file' && el.required && !(el.files && el.files[0]);
-        const malo = vacio || invalidoTipo || fileVacio;
-        el.classList.toggle('invalid', !!malo);
-        if (malo && !primero) primero = el;
+      const visibles = Array.from(form.querySelectorAll('input, select')).filter(function (el) {
+        return !el.closest('.hidden');
       });
-      if (primero) { primero.focus(); return false; }
+
+      visibles.forEach(function (el) { el.classList.remove('invalid'); });
+
+      for (const el of visibles) {
+        const valor = String(el.value || '').trim();
+        let malo = false;
+
+        if (el.hasAttribute('required') && !valor) malo = true;
+        if (!malo && el.type === 'email' && valor && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor)) malo = true;
+        if (!malo && el.id === 'numeroDocumento' && tipoDocumento.value === 'DNI' && !/^[0-9]{8}$/.test(valor)) malo = true;
+        if (!malo && el.id === 'numeroDocumento' && tipoDocumento.value !== 'DNI' && valor.length < 4) malo = true;
+        if (!malo && el.id === 'apellidosNombres' && valor.length < 5) malo = true;
+        if (!malo && el.id === 'procedencia' && valor.length < 2) malo = true;
+
+        if (marcarInvalido(el, malo) && !primero) primero = el;
+      }
+
+      if (primero) {
+        primero.focus();
+        if (primero.id === 'numeroDocumento' && tipoDocumento.value === 'DNI') {
+          setMensaje('El DNI debe tener exactamente 8 dígitos.', 'error');
+        } else if (primero.type === 'email') {
+          setMensaje('Ingresa un correo electrónico válido.', 'error');
+        } else {
+          setMensaje('Completa correctamente los campos marcados en rojo.', 'error');
+        }
+        return false;
+      }
       return true;
     }
 
     form.addEventListener('input', function (e) {
-      if (e.target.classList.contains('invalid') && String(e.target.value || '').trim()) {
-        e.target.classList.remove('invalid');
-      }
+      const el = e.target;
+      if (!(el instanceof HTMLElement)) return;
+      if (el.classList.contains('invalid')) el.classList.remove('invalid');
+    });
+    form.addEventListener('change', function (e) {
+      const el = e.target;
+      if (!(el instanceof HTMLElement)) return;
+      if (el.classList.contains('invalid')) el.classList.remove('invalid');
     });
 
     document.getElementById('btn-otra').addEventListener('click', function () {
       form.reset();
       actualizarRol();
+      actualizarDocumento();
+      actualizarAfiliacion();
       setMensaje('', '');
       form.querySelectorAll('.invalid').forEach(function (el) { el.classList.remove('invalid'); });
       exito.classList.remove('visible');
@@ -207,21 +313,21 @@
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       setMensaje('', '');
-      if (!validar()) {
-        setMensaje('Completa los campos obligatorios marcados en rojo.', 'error');
-        return;
-      }
+      if (!validar()) return;
 
       btnEnviar.disabled = true;
       btnEnviar.textContent = 'Enviando...';
       try {
         const rolValor = rol.value === 'Otro' ? otroRol.value.trim() : rol.value;
+        const tipoDocValor = tipoDocumento.value === 'Otro' ? otroDocumento.value.trim() : tipoDocumento.value;
+        const docValor = tipoDocValor + ': ' + numeroDocumento.value.trim();
+        const afiliacionValor = afiliacion.value === 'Otro' ? otraAfiliacion.value.trim() : afiliacion.value;
         const datos = {
           tipo: 'Participante',
           apellidosNombres: document.getElementById('apellidosNombres').value.trim(),
-          dni: document.getElementById('documento').value.trim(),
+          dni: docValor,
           correo: document.getElementById('correo').value.trim(),
-          afiliacion: document.getElementById('afiliacion').value.trim(),
+          afiliacion: afiliacionValor,
           procedencia: document.getElementById('procedencia').value.trim(),
           rol: rolValor
         };
