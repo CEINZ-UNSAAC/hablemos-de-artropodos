@@ -22,7 +22,6 @@ Versión mínima funcional: **un solo `index.html`** (frontend) + **3 archivos `
 - Afiliación (institución)
 - Procedencia (país)
 - Rol / ocupación (Docente, Estudiante, Investigador, Profesional, Otro)
-- Comprobante de pago (imagen o PDF)
 
 ## Configuración
 
@@ -44,7 +43,7 @@ Configura:
 const CONFIG = {
   NOMBRE_EVENTO: 'Hablemos de Artrópodos',
   SPREADSHEET_ID: 'REEMPLAZAR_CON_SPREADSHEET_ID',
-  CARPETA_VOUCHERS_ID: 'REEMPLAZAR_CON_CARPETA_DRIVE_ID',
+  CARPETA_VOUCHERS_ID: '', // Opcional, solo si en el futuro se adjuntan comprobantes
   NOMBRE_HOJA: 'Inscripciones'
 };
 ```
@@ -64,7 +63,9 @@ const CONFIG = {
 
 El backend crea/valida la hoja `Inscripciones` con estos encabezados:
 
-`ID, Fecha, Apellidos y nombres, Documento de identificación, Correo electrónico, Afiliación, Procedencia, Rol, Voucher, Estado`
+`ID, Fecha, Apellidos y nombres, Documento de identificación, Correo electrónico, Afiliación, Procedencia, Rol, Voucher, Estado`  
+
+`Voucher` queda vacío en esta versión (no se solicita pago/comprobante).
 
 ## Prueba local del frontend
 
@@ -74,6 +75,10 @@ python -m http.server 8000
 
 Abre `http://localhost:8000`. El envío real requiere el backend desplegado y `API_URL` configurada.
 
+## Certificado
+
+En el formulario se muestra la nota: **se requiere un mínimo de 80% de asistencia para recibir el certificado**.
+
 ## Nota de diseño
 
-El CSS es simple y genérico (azul) a propósito, para que después puedas reemplazarlo por un diseño más trabajado con imágenes y estilos propios. La lógica funcional ya está contenida en `index.html` y los `.gs`. 
+El CSS es simple y genérico (azul) a propósito, para que después puedas reemplazarlo por un diseño más trabajado con imágenes y estilos propios. La lógica funcional ya está contenida en `index.html` y los `.gs`.

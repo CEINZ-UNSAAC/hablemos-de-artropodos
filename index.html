@@ -90,10 +90,11 @@
     <div class="card">
       <h1>Hablemos de Artrópodos</h1>
       <p class="subtitle">Formulario de inscripción</p>
+      <p class="help" style="margin:-12px 0 20px; font-size:.95rem; color:#1e40af; background:#eff6ff; border:1px solid #bfdbfe; padding:10px 12px; border-radius:8px;"><strong>Nota:</strong> Se requiere un mínimo de 80% de asistencia para recibir el certificado.</p>
 
       <div id="pantalla-exito" class="exito">
         <h2>Inscripción registrada</h2>
-        <p id="texto-exito">Hemos recibido tu inscripción. Queda pendiente de verificación por la organización.</p>
+        <p id="texto-exito">Tu inscripción fue registrada correctamente.</p>
         <button type="button" class="btn-sec" id="btn-otra">Registrar otra inscripción</button>
       </div>
 
@@ -136,11 +137,7 @@
             <label for="otroRol">Especifique su rol</label>
             <input id="otroRol" name="otroRol" type="text" placeholder="Especifique">
           </div>
-          <div class="field full">
-            <label for="voucher">Comprobante de pago</label>
-            <input id="voucher" name="voucher" type="file" accept="image/*,application/pdf" required>
-            <div class="help">Sube una imagen o PDF de tu comprobante.</div>
-          </div>
+
         </div>
 
         <div class="actions">
@@ -198,15 +195,6 @@
       }
     });
 
-    function leerArchivoComoBase64(archivo) {
-      return new Promise(function (resolve, reject) {
-        const lector = new FileReader();
-        lector.onload = function () { resolve(lector.result); };
-        lector.onerror = reject;
-        lector.readAsDataURL(archivo);
-      });
-    }
-
     document.getElementById('btn-otra').addEventListener('click', function () {
       form.reset();
       actualizarRol();
@@ -224,18 +212,9 @@
         return;
       }
 
-      const archivo = document.getElementById('voucher').files[0];
-      if (!archivo) return;
-      const okTipo = (archivo.type && archivo.type.indexOf('image/') === 0) || archivo.type === 'application/pdf';
-      if (!okTipo) {
-        setMensaje('El comprobante debe ser una imagen o un PDF.', 'error');
-        return;
-      }
-
       btnEnviar.disabled = true;
       btnEnviar.textContent = 'Enviando...';
       try {
-        const voucherBase64 = await leerArchivoComoBase64(archivo);
         const rolValor = rol.value === 'Otro' ? otroRol.value.trim() : rol.value;
         const datos = {
           tipo: 'Participante',
@@ -244,9 +223,7 @@
           correo: document.getElementById('correo').value.trim(),
           afiliacion: document.getElementById('afiliacion').value.trim(),
           procedencia: document.getElementById('procedencia').value.trim(),
-          rol: rolValor,
-          voucherBase64: voucherBase64,
-          voucherNombre: archivo.name
+          rol: rolValor
         };
 
         const resp = await fetch(API_URL, {
