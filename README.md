@@ -9,19 +9,23 @@ Versión mínima funcional: **un solo `index.html`** (frontend) + **3 archivos `
 ├── index.html                  # Formulario completo (HTML + CSS + JS)
 ├── .gitignore                  # Ignora backend_appscript/
 └── backend_appscript/          # Copiar a Apps Script (no subir a git público)
-    ├── Code.gs                 # doPost, config, despacho
+    ├── Code.gs                 # doPost/doGet, config, despacho
     ├── Registro.gs             # Validación y registro
-    └── Utilidades.gs           # Hoja, encabezados, voucher en Drive
+    └── Utilidades.gs           # Hoja, encabezados, guardado en Sheets
 ```
 
 ## Campos del formulario
 
 - Apellidos y nombres (guía de mayúsculas/minúsculas intercaladas)
-- Documento de identificación
+- Tipo de documento + número (DNI: 8 dígitos; otro documento: especificar tipo)
 - Correo electrónico
-- Afiliación (institución)
+- Afiliación (lista desplegable con universidades de Cusco; UNSAAC por defecto; Otro permite escribir)
 - Procedencia (país)
 - Rol / ocupación (Docente, Estudiante, Investigador, Profesional, Otro)
+
+## Certificado
+
+En el formulario se muestra la nota: **se requiere un mínimo de 80% de asistencia para recibir el certificado**.
 
 ## Configuración
 
@@ -43,29 +47,32 @@ Configura:
 const CONFIG = {
   NOMBRE_EVENTO: 'Hablemos de Artrópodos',
   SPREADSHEET_ID: 'REEMPLAZAR_CON_SPREADSHEET_ID',
-  CARPETA_VOUCHERS_ID: '', // Opcional, solo si en el futuro se adjuntan comprobantes
   NOMBRE_HOJA: 'Inscripciones'
 };
 ```
 
+> El enlace que compartiste corresponde al **proyecto de Apps Script**:  
+> `https://script.google.com/u/2/home/projects/1LAB6vEgFxLsY6HHltrrPqrPc6aBslJFDT8GzFTIfnfCJaQKM4LMv_PCG/edit`  
+> Ahí debes pegar los `.gs`. `SPREADSHEET_ID` debe ser el ID del **Google Sheet** donde se guardarán las inscripciones (el ID va en la URL del Sheet: `docs.google.com/spreadsheets/d/<ID>/edit`).
+
 ## Despliegue del backend
 
-1. Crea un proyecto en [script.google.com](https://script.google.com).
-2. Crea/pega los archivos `Code.gs`, `Registro.gs`, `Utilidades.gs`.
-3. Rellena `CONFIG` en `Code.gs`.
+1. Abre el proyecto de Apps Script.
+2. Copia/pega `Code.gs`, `Registro.gs`, `Utilidades.gs`.
+3. Rellena `SPREADSHEET_ID` en `Code.gs`.
 4. Despliega como **Web App**.
    - Ejecutar como: tu cuenta.
-   - Acceso: según tu caso (para formulario público estático, normalmente “Cualquier persona” o la opción que permita al frontend llamar).
+   - Acceso: según tu caso (para formulario público estático, normalmente “Cualquier persona”).
 5. Copia la URL terminada en `/exec` y ponla en `index.html`.
-6. Si cambias el código, crea una nueva implementación/version según el flujo de Apps Script para que `/exec` use el código nuevo.
+6. Si cambias el código, crea una nueva implementación/versión para que `/exec` use el código nuevo.
 
 ## Hoja de cálculo
 
 El backend crea/valida la hoja `Inscripciones` con estos encabezados:
 
-`ID, Fecha, Apellidos y nombres, Documento de identificación, Correo electrónico, Afiliación, Procedencia, Rol, Voucher, Estado`  
+`ID, Fecha, Apellidos y nombres, Documento de identificación, Correo electrónico, Afiliación, Procedencia, Rol, Estado`
 
-`Voucher` queda vacío en esta versión (no se solicita pago/comprobante).
+No se guardan comprobantes ni vouchers.
 
 ## Prueba local del frontend
 
@@ -74,10 +81,6 @@ python -m http.server 8000
 ```
 
 Abre `http://localhost:8000`. El envío real requiere el backend desplegado y `API_URL` configurada.
-
-## Certificado
-
-En el formulario se muestra la nota: **se requiere un mínimo de 80% de asistencia para recibir el certificado**.
 
 ## Nota de diseño
 
