@@ -12,13 +12,14 @@
       --blue-700: #1e40af;
       --blue-600: #1d4ed8;
       --blue-500: #2563eb;
+      --blue-400: #60a5fa;
       --blue-300: #93c5fd;
       --blue-100: #dbeafe;
-      --ink: #0f172a;
-      --text: #1f2937;
-      --muted: #5b6b80;
-      --line: #d7e2ef;
-      --surface: #ffffff;
+      --ink: #f1f6ff;
+      --text: #e6eef8;
+      --muted: #a9b8cc;
+      --line: rgba(148, 180, 220, .25);
+      --surface: #0a1a30;
       --radius-lg: 18px;
       --radius: 10px;
     }
@@ -66,16 +67,16 @@
     .card {
       position: relative;
       overflow: hidden;
-      background: rgba(255, 255, 255, .55);
-      border: 1px solid rgba(255, 255, 255, .55);
+      background: rgba(5, 16, 31, .42);
+      border: 1px solid rgba(147, 197, 253, .22);
       border-radius: var(--radius-lg);
       padding: 30px;
-      box-shadow: 0 26px 60px rgba(3, 12, 28, .38);
-      -webkit-backdrop-filter: blur(16px) saturate(1.2);
-      backdrop-filter: blur(16px) saturate(1.2);
+      box-shadow: 0 26px 60px rgba(2, 8, 20, .5);
+      -webkit-backdrop-filter: blur(14px) saturate(1.15);
+      backdrop-filter: blur(14px) saturate(1.15);
     }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .card { background: rgba(255, 255, 255, .85); }
+      .card { background: rgba(5, 16, 31, .8); }
     }
     .card::before {
       content: "";
@@ -97,11 +98,11 @@
       margin: 0 0 22px;
       padding: 11px 14px;
       font-size: .95rem;
-      color: #123a7a;
-      background: linear-gradient(135deg, rgba(238, 245, 255, .92), rgba(228, 239, 255, .92));
-      border: 1px solid var(--blue-100);
+      color: #d6e6ff;
+      background: rgba(13, 30, 54, .55);
+      border: 1px solid rgba(96, 165, 250, .32);
       border-radius: var(--radius);
-      border-left: 4px solid var(--blue-600);
+      border-left: 4px solid var(--blue-400);
     }
 
     /* ---------- Formulario ---------- */
@@ -114,24 +115,33 @@
       font-weight: 600;
       margin-bottom: 6px;
       font-size: .93rem;
-      color: #22324a;
+      color: #dbe7f5;
     }
     input, select, button {
       width: 100%;
       font: inherit;
       padding: 11px 13px;
       border-radius: 9px;
-      border: 1px solid #c8d6e6;
-      background: rgba(255, 255, 255, .7);
-      color: var(--ink);
+      border: 1px solid rgba(148, 180, 220, .34);
+      background: rgba(8, 20, 38, .55);
+      color: #eef4ff;
+      color-scheme: dark;
       transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
     }
-    input::placeholder { color: #94a3b8; }
+    input::placeholder { color: #8ea3bd; }
+    select option { background: #0a1a30; color: #eef4ff; }
     input:focus, select:focus {
       outline: none;
-      background: #fff;
-      border-color: var(--blue-500);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, .16);
+      background: rgba(8, 20, 38, .78);
+      border-color: var(--blue-400);
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, .22);
+    }
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #eef4ff;
+      -webkit-box-shadow: 0 0 0 1000px #0a1a30 inset;
+      caret-color: #eef4ff;
     }
     .help { font-size: .84rem; color: var(--muted); margin-top: 6px; }
     .hidden { display: none; }
@@ -150,31 +160,31 @@
     button:disabled { opacity: .62; cursor: wait; box-shadow: none; }
 
     #mensaje, #mensaje-consulta { margin-top: 12px; font-size: .95rem; min-height: 1.4em; }
-    #mensaje.error, #mensaje-consulta.error { color: #b91c1c; }
-    #mensaje.ok, #mensaje-consulta.ok { color: #166534; }
+    #mensaje.error, #mensaje-consulta.error { color: #fca5a5; }
+    #mensaje.ok, #mensaje-consulta.ok { color: #86efac; }
 
     /* ---------- Pantalla de éxito ---------- */
     .exito {
       display: none;
       padding: 18px;
-      background: linear-gradient(135deg, rgba(239, 246, 255, .92), rgba(224, 239, 255, .92));
-      border: 1px solid var(--blue-100);
+      background: rgba(13, 34, 62, .55);
+      border: 1px solid rgba(96, 165, 250, .35);
       border-radius: var(--radius);
     }
     .exito.visible { display: block; }
-    .exito h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--blue-700); }
+    .exito h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--blue-300); }
     .exito p { margin: 0 0 14px; }
     .btn-sec {
       width: auto;
-      background: #fff;
-      color: var(--blue-600);
-      border: 1px solid var(--blue-300);
+      background: rgba(255, 255, 255, .08);
+      color: var(--blue-300);
+      border: 1px solid rgba(147, 197, 253, .45);
       font-weight: 600;
       box-shadow: none;
     }
-    .btn-sec:hover:not(:disabled) { background: #eff6ff; }
+    .btn-sec:hover:not(:disabled) { background: rgba(255, 255, 255, .15); }
 
-    .invalid { border-color: #dc2626 !important; background: #fff7f7 !important; }
+    .invalid { border-color: #f87171 !important; background: rgba(127, 29, 29, .35) !important; }
 
     /* ---------- Consulta ---------- */
     .separador { margin: 30px 0; border: 0; border-top: 1px solid var(--line); }
@@ -188,11 +198,11 @@
       padding: 16px;
       border-radius: var(--radius);
       border: 1px solid var(--line);
-      background: rgba(248, 250, 252, .82);
+      background: rgba(8, 20, 38, .55);
     }
     .resultado-consulta.visible { display: block; }
-    .resultado-consulta.ok { border-color: #bfdbfe; background: rgba(240, 247, 255, .88); }
-    .resultado-consulta.no { border-color: #fecaca; background: rgba(255, 247, 247, .9); }
+    .resultado-consulta.ok { border-color: rgba(96, 165, 250, .4); background: rgba(12, 35, 66, .62); }
+    .resultado-consulta.no { border-color: rgba(248, 113, 113, .4); background: rgba(69, 10, 10, .45); }
     .resultado-consulta h3 { margin: 0 0 10px; font-size: 1.05rem; color: var(--ink); }
     .resultado-consulta ul { margin: 0; padding-left: 18px; }
     .resultado-consulta li { margin: 5px 0; }
