@@ -93,6 +93,7 @@ El diseño usa un esquema azul oscuro con las imágenes del proyecto:
 
 - `fondo.jpg` como fondo vertical fijo, con una capa de oscurecimiento para mantener legibilidad.
 - `logo.png` en una cabecera azul marino (`#000718`) para integrarse con el fondo del propio logo.
-- Tarjeta blanca para el formulario y la consulta.
+- Tarjeta translúcida oscura para el formulario y la consulta.
+- Botones principales con efecto animado tipo “voltage” (chispas y partículas al pasar el cursor).
 
 Si cambias las imágenes, mantén los nombres `fondo.jpg` y `logo.png` o actualiza las referencias en `index.html` (CSS `url("fondo.jpg")` y `<img src="logo.png">`).
