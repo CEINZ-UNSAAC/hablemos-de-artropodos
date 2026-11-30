@@ -66,7 +66,7 @@
     .card {
       position: relative;
       overflow: hidden;
-      background: rgba(255, 255, 255, .66);
+      background: rgba(255, 255, 255, .55);
       border: 1px solid rgba(255, 255, 255, .55);
       border-radius: var(--radius-lg);
       padding: 30px;
@@ -75,7 +75,7 @@
       backdrop-filter: blur(16px) saturate(1.2);
     }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .card { background: rgba(255, 255, 255, .9); }
+      .card { background: rgba(255, 255, 255, .85); }
     }
     .card::before {
       content: "";
@@ -122,7 +122,7 @@
       padding: 11px 13px;
       border-radius: 9px;
       border: 1px solid #c8d6e6;
-      background: rgba(255, 255, 255, .78);
+      background: rgba(255, 255, 255, .7);
       color: var(--ink);
       transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
     }
