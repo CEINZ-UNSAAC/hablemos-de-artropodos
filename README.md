@@ -7,6 +7,8 @@ Versión mínima funcional: **un solo `index.html`** (frontend) + **4 archivos `
 ```
 09_Hablemos_de_Artropodos/
 ├── index.html                  # Formulario + consulta de inscripción (HTML + CSS + JS)
+├── fondo.jpg                   # Fondo vertical (imagen del evento)
+├── logo.png                    # Logo horizontal
 ├── .gitignore                  # Ignora backend_appscript/
 └── backend_appscript/          # Copiar a Apps Script (no subir a git público)
     ├── Code.gs                 # doPost/doGet, config, despacho
@@ -85,6 +87,12 @@ python -m http.server 8000
 
 Abre `http://localhost:8000`. El envío real requiere el backend desplegado y `API_URL` configurada.
 
-## Nota de diseño
+## Diseño
 
-El CSS es simple y genérico (azul) a propósito, para que después puedas reemplazarlo por un diseño más trabajado con imágenes y estilos propios. La lógica funcional ya está contenida en `index.html` y los `.gs`.
+El diseño usa un esquema azul oscuro con las imágenes del proyecto:
+
+- `fondo.jpg` como fondo vertical fijo, con una capa de oscurecimiento para mantener legibilidad.
+- `logo.png` en una cabecera azul marino (`#000718`) para integrarse con el fondo del propio logo.
+- Tarjeta blanca para el formulario y la consulta.
+
+Si cambias las imágenes, mantén los nombres `fondo.jpg` y `logo.png` o actualiza las referencias en `index.html` (CSS `url("fondo.jpg")` y `<img src="logo.png">`).

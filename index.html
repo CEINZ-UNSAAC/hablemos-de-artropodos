@@ -6,104 +6,213 @@
   <title>Hablemos de Artrópodos · Inscripción</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
+      --navy-950: #030a16;
+      --navy-900: #05101f;
+      --navy-800: #0a1a30;
+      --blue-700: #1e40af;
+      --blue-600: #1d4ed8;
+      --blue-500: #2563eb;
+      --blue-300: #93c5fd;
+      --blue-100: #dbeafe;
+      --ink: #0f172a;
       --text: #1f2937;
-      --muted: #5f6b7a;
-      --primary: #1d4ed8;
-      --primary-dark: #1e40af;
-      --border: #dbe4ee;
-      --danger: #b91c1c;
-      --success: #166534;
+      --muted: #5b6b80;
+      --line: #d7e2ef;
+      --surface: #ffffff;
+      --radius-lg: 18px;
       --radius: 10px;
     }
     * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
       color: var(--text);
-      line-height: 1.4;
+      line-height: 1.45;
+      background-color: var(--navy-950);
+      background-image:
+        linear-gradient(180deg, rgba(3,10,22,.78) 0%, rgba(3,10,22,.58) 38%, rgba(3,10,22,.72) 72%, rgba(3,10,22,.85) 100%),
+        url("fondo.jpg");
+      background-position: center top;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 48px;
     }
-    .wrap {
-      max-width: 760px;
-      margin: 32px auto;
-      padding: 0 16px;
+    .wrap { width: 100%; max-width: 820px; }
+
+    /* ---------- Cabecera con logo ---------- */
+    .hero {
+      background: #000718;
+      border: 1px solid rgba(96, 140, 200, .22);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      justify-content: center;
+      box-shadow: 0 18px 45px rgba(2, 8, 20, .45);
+      margin-bottom: 20px;
     }
+    .hero img {
+      display: block;
+      width: min(460px, 100%);
+      height: auto;
+    }
+
+    /* ---------- Tarjeta ---------- */
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: 0 26px 60px rgba(3, 12, 28, .38);
     }
-    h1 { margin: 0 0 4px; font-size: 1.8rem; color: #0f172a; }
-    .subtitle { margin: 0 0 24px; color: var(--muted); }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue-700), #38bdf8 55%, var(--blue-700));
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.75rem;
+      letter-spacing: -.02em;
+      color: var(--ink);
+    }
+    .subtitle { margin: 0 0 22px; color: var(--muted); }
+
+    .aviso {
+      margin: 0 0 22px;
+      padding: 11px 14px;
+      font-size: .95rem;
+      color: #123a7a;
+      background: linear-gradient(135deg, #eef5ff, #e4efff);
+      border: 1px solid var(--blue-100);
+      border-radius: var(--radius);
+      border-left: 4px solid var(--blue-600);
+    }
+
+    /* ---------- Formulario ---------- */
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .field { margin-bottom: 16px; }
     .field.full { grid-column: 1 / -1; }
-    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: .95rem; }
+    .grid > .field { margin-bottom: 0; }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: .93rem;
+      color: #22324a;
+    }
     input, select, button {
       width: 100%;
       font: inherit;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1px solid #c8d6e6;
+      background: #f8fafc;
+      color: var(--ink);
+      transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
     }
+    input::placeholder { color: #94a3b8; }
     input:focus, select:focus {
-      outline: 2px solid rgba(29,78,216,.18);
-      border-color: var(--primary);
+      outline: none;
+      background: #fff;
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .16);
     }
-    .help { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+    .help { font-size: .84rem; color: var(--muted); margin-top: 6px; }
     .hidden { display: none; }
-    .actions { margin-top: 8px; }
+    .actions { margin-top: 20px; }
     button {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
       color: #fff;
       border: none;
       font-weight: 700;
+      letter-spacing: .01em;
       cursor: pointer;
+      box-shadow: 0 8px 18px rgba(29, 78, 216, .28);
     }
-    button:hover { background: var(--primary-dark); }
-    button:disabled { opacity: .65; cursor: wait; }
-    #mensaje { margin-top: 12px; font-size: .95rem; min-height: 1.4em; }
-    #mensaje.error { color: var(--danger); }
-    #mensaje.ok { color: var(--success); }
-    .exito { display: none; padding: 16px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; }
+    button:hover:not(:disabled) { background: linear-gradient(135deg, var(--blue-700), var(--blue-600)); }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: .62; cursor: wait; box-shadow: none; }
+
+    #mensaje, #mensaje-consulta { margin-top: 12px; font-size: .95rem; min-height: 1.4em; }
+    #mensaje.error, #mensaje-consulta.error { color: #b91c1c; }
+    #mensaje.ok, #mensaje-consulta.ok { color: #166534; }
+
+    /* ---------- Pantalla de éxito ---------- */
+    .exito {
+      display: none;
+      padding: 18px;
+      background: linear-gradient(135deg, #eff6ff, #e0efff);
+      border: 1px solid var(--blue-100);
+      border-radius: var(--radius);
+    }
     .exito.visible { display: block; }
-    .exito h2 { margin: 0 0 8px; font-size: 1.2rem; color: #1e40af; }
-    .exito p { margin: 0 0 12px; }
+    .exito h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--blue-700); }
+    .exito p { margin: 0 0 14px; }
     .btn-sec {
       width: auto;
       background: #fff;
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
+      color: var(--blue-600);
+      border: 1px solid var(--blue-300);
       font-weight: 600;
+      box-shadow: none;
     }
-    .btn-sec:hover { background: #eff6ff; }
-    .invalid { border-color: #dc2626 !important; background: #fff7f7; }
-    .separador { margin: 28px 0; border: 0; border-top: 1px solid var(--border); }
-    .consulta { margin-top: 8px; }
-    .consulta h2 { margin: 0 0 6px; font-size: 1.3rem; color: #0f172a; }
-    .consulta p { margin: 0 0 14px; color: var(--muted); font-size: .95rem; }
+    .btn-sec:hover:not(:disabled) { background: #eff6ff; }
+
+    .invalid { border-color: #dc2626 !important; background: #fff7f7 !important; }
+
+    /* ---------- Consulta ---------- */
+    .separador { margin: 30px 0; border: 0; border-top: 1px solid var(--line); }
+    .consulta h2 { margin: 0 0 6px; font-size: 1.3rem; color: var(--ink); }
+    .consulta > p { margin: 0 0 16px; color: var(--muted); font-size: .95rem; }
     .consulta-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
     .consulta-row button { width: auto; min-width: 140px; }
-    .resultado-consulta { display: none; margin-top: 14px; padding: 14px; border-radius: 8px; border: 1px solid var(--border); background: #f8fafc; }
+    .resultado-consulta {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #f8fafc;
+    }
     .resultado-consulta.visible { display: block; }
-    .resultado-consulta.ok { border-color: #bfdbfe; background: #eff6ff; }
+    .resultado-consulta.ok { border-color: #bfdbfe; background: #f0f7ff; }
     .resultado-consulta.no { border-color: #fecaca; background: #fff7f7; }
-    .resultado-consulta h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .resultado-consulta h3 { margin: 0 0 10px; font-size: 1.05rem; color: var(--ink); }
     .resultado-consulta ul { margin: 0; padding-left: 18px; }
-    .resultado-consulta li { margin: 4px 0; }
-    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .field.full { grid-column: auto; } .consulta-row { grid-template-columns: 1fr; } .consulta-row button { width: 100%; } }
+    .resultado-consulta li { margin: 5px 0; }
+
+    @media (max-width: 680px) {
+      body { background-attachment: scroll; padding: 16px 12px 32px; }
+      .hero { padding: 14px 16px; border-radius: 14px; margin-bottom: 14px; }
+      .card { padding: 22px 18px; border-radius: 14px; }
+      h1 { font-size: 1.45rem; }
+      .grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .consulta-row { grid-template-columns: 1fr; }
+      .consulta-row button { width: 100%; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <header class="hero">
+      <img src="logo.png" alt="Hablemos de Artrópodos">
+    </header>
     <div class="card">
       <h1>Hablemos de Artrópodos</h1>
       <p class="subtitle">Formulario de inscripción</p>
-      <p class="help" style="margin:-12px 0 20px; font-size:.95rem; color:#1e40af; background:#eff6ff; border:1px solid #bfdbfe; padding:10px 12px; border-radius:8px;"><strong>Nota:</strong> Se requiere un mínimo de 80% de asistencia para recibir el certificado.</p>
+      <p class="aviso"><strong>Nota:</strong> Se requiere un mínimo de 80% de asistencia para recibir el certificado.</p>
 
       <div id="pantalla-exito" class="exito">
         <h2>Inscripción registrada</h2>
