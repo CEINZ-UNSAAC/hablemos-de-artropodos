@@ -67,16 +67,11 @@
     .card {
       position: relative;
       overflow: hidden;
-      background: rgba(5, 16, 31, .42);
+      background: rgba(5, 16, 31, .32);
       border: 1px solid rgba(147, 197, 253, .22);
       border-radius: var(--radius-lg);
       padding: 30px;
-      box-shadow: 0 26px 60px rgba(2, 8, 20, .5);
-      -webkit-backdrop-filter: blur(14px) saturate(1.15);
-      backdrop-filter: blur(14px) saturate(1.15);
-    }
-    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .card { background: rgba(5, 16, 31, .8); }
+      box-shadow: 0 26px 60px rgba(2, 8, 20, .45);
     }
     .card::before {
       content: "";
