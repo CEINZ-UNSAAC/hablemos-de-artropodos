@@ -9,6 +9,11 @@ Versión mínima funcional: **un solo `index.html`** (frontend) + **4 archivos `
 ├── index.html                  # Formulario + consulta de inscripción (HTML + CSS + JS)
 ├── fondo.jpg                   # Fondo vertical (imagen del evento)
 ├── logo.png                    # Logo horizontal
+├── favicon.png                 # Favicon con el logo negro de CEINZ
+├── CEINZ_blanco.png            # Logo de CEINZ (organiza) para fondos oscuros
+├── colaboradores_pie/
+│   ├── acib.png                # Logo ACIB (versión optimizada para web)
+│   └── ebk.png                 # Logo EBK (versión optimizada para web)
 ├── .gitignore                  # Ignora backend_appscript/
 └── backend_appscript/          # Copiar a Apps Script (no subir a git público)
     ├── Code.gs                 # doPost/doGet, config, despacho
@@ -28,7 +33,16 @@ Versión mínima funcional: **un solo `index.html`** (frontend) + **4 archivos `
 
 ## Certificado
 
-En el formulario se muestra la nota: **se requiere un mínimo de 80% de asistencia para recibir el certificado**.
+Al abrir la página se muestra una ventana emergente que anuncia que el evento es **gratuito y con certificado**, indicando que se requiere un **mínimo de 80% de asistencia** para recibirlo. El mismo aviso queda visible en la parte superior del formulario y puede reabrirse con el enlace **“Ver detalles”**.
+
+## Colaboradores
+
+El pie de página muestra los logos de las instituciones:
+
+- **Organiza:** CEINZ — Centro de Investigación Zoológica (`CEINZ_blanco.png`).
+- **Colaboradores:** ACIB y EBK Kosñipata (versiones optimizadas en `colaboradores_pie/`).
+
+Si agregas o cambias logos, colócalos en `colaboradores_pie/` y actualiza las rutas dentro de `<footer class="pie">` en `index.html`. Las versiones `acib.png` y `ebk.png` se generaron a partir de los archivos originales para reducir el peso de la página.
 
 ## Configuración
 
@@ -95,5 +109,6 @@ El diseño usa un esquema azul oscuro con las imágenes del proyecto:
 - `logo.png` en una cabecera azul marino (`#000718`) para integrarse con el fondo del propio logo.
 - Tarjeta translúcida oscura para el formulario y la consulta.
 - Botones principales con efecto animado tipo “voltage” (chispas y partículas al pasar el cursor).
+- `favicon.png` generado a partir de `CEINZ.png` (logo negro de CEINZ) para la pestaña del navegador.
 
 Si cambias las imágenes, mantén los nombres `fondo.jpg` y `logo.png` o actualiza las referencias en `index.html` (CSS `url("fondo.jpg")` y `<img src="logo.png">`).

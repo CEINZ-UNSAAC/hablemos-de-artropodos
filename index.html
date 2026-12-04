@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hablemos de Artrópodos · Inscripción</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
   <style>
     :root {
       --navy-950: #030a16;
@@ -302,6 +303,149 @@
       10%, 100% { opacity: 0; transform: translateY(3rem) scale(.2); }
     }
 
+    /* ---------- Aviso del evento gratuito (enlace) ---------- */
+    .aviso { line-height: 1.55; }
+    .aviso strong { color: var(--ink); }
+    .aviso-link {
+      width: auto;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      color: var(--blue-300);
+      font: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+    .aviso-link:hover:not(:disabled),
+    .aviso-link:active:not(:disabled) {
+      background: none;
+      color: #fff;
+      transform: none;
+    }
+
+    /* ---------- Pie de página / organiza y colaboradores ---------- */
+    .pie {
+      margin-top: 20px;
+      padding: 22px 20px 24px;
+      text-align: center;
+      background: rgba(5, 16, 31, .42);
+      border: 1px solid rgba(147, 197, 253, .16);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 18px 45px rgba(2, 8, 20, .35);
+    }
+    .pie-bloque + .pie-bloque {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(147, 197, 253, .12);
+    }
+    .pie-titulo {
+      margin: 0 0 14px;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .pie-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+    .pie-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 104px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .95);
+      box-shadow: 0 8px 20px rgba(2, 8, 20, .28);
+    }
+    .pie-logo img { display: block; width: auto; height: auto; max-width: 230px; max-height: 80px; object-fit: contain; }
+    .pie-logo.pie-logo-oscuro { padding: 0 8px; background: transparent; box-shadow: none; }
+    .pie-logo.pie-logo-oscuro img { max-width: 250px; max-height: 96px; }
+
+    /* ---------- Ventana emergente ---------- */
+    body.modal-abierto { overflow: hidden; }
+    .modal-fondo {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(2, 8, 20, .74);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+    .modal-fondo.abierto { display: flex; animation: modal-fade .22s ease both; }
+    .modal {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      padding: 30px 28px 26px;
+      text-align: center;
+      background: linear-gradient(160deg, #0c1e38, #05101f 70%);
+      border: 1px solid rgba(96, 165, 250, .38);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 30px 80px rgba(2, 8, 20, .72);
+      animation: modal-pop .28s cubic-bezier(.2, .9, .3, 1.15) both;
+    }
+    .modal::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      background: linear-gradient(90deg, var(--blue-700), #38bdf8 55%, var(--blue-700));
+    }
+    .modal-cerrar {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+    .modal-cerrar:hover:not(:disabled),
+    .modal-cerrar:active:not(:disabled) {
+      color: #fff;
+      background: rgba(255, 255, 255, .08);
+      transform: none;
+    }
+    .modal-icono {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, .12);
+      border: 1px solid rgba(56, 189, 248, .35);
+      border-radius: 50%;
+    }
+    .modal-icono svg { width: 34px; height: 34px; }
+    .modal h2 { margin: 0 0 10px; font-size: 1.35rem; color: var(--ink); }
+    .modal p { margin: 0 0 22px; color: var(--muted); }
+    .modal p strong { color: var(--blue-100); }
+    .modal .btn-entendido { padding: 13px 18px; font-size: 1rem; border-radius: 9px; }
+
+    @keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modal-pop {
+      from { opacity: 0; transform: translateY(14px) scale(.96); }
+      to { opacity: 1; transform: none; }
+    }
+
     @media (max-width: 680px) {
       body { background-attachment: scroll; padding: 16px 12px 32px; }
       .hero { padding: 14px 16px; border-radius: 14px; margin-bottom: 14px; }
@@ -314,6 +458,12 @@
       .voltage-button button { padding: .85rem 1.25rem; font-size: .98rem; }
       .consulta-row .voltage-button { width: 100%; }
       .consulta-row .voltage-button button { width: 100%; }
+      .pie { padding: 18px 14px 20px; border-radius: 14px; }
+      .pie-logo { height: 92px; padding: 10px 14px; }
+      .pie-logo img { max-width: 190px; max-height: 70px; }
+      .pie-logo.pie-logo-oscuro img { max-width: 210px; max-height: 82px; }
+      .modal { padding: 26px 20px 22px; }
+      .modal h2 { font-size: 1.2rem; }
     }
   </style>
 </head>
@@ -325,7 +475,7 @@
     <div class="card">
       <h1>Hablemos de Artrópodos - Experiencias, Avances y Retos</h1>
       <p class="subtitle">Formulario de inscripción</p>
-      <p class="aviso"><strong>Nota:</strong> Se requiere un mínimo de 80% de asistencia para recibir el certificado.</p>
+      <p class="aviso"><strong>Evento gratuito con certificado.</strong> Se requiere un mínimo de 80% de asistencia para recibir el certificado. <button type="button" class="aviso-link" id="btn-ver-aviso">Ver detalles</button></p>
 
       <div id="pantalla-exito" class="exito">
         <h2>Inscripción registrada</h2>
@@ -476,6 +626,44 @@
         </form>
         <div id="resultado-consulta" class="resultado-consulta"></div>
       </section>
+    </div>
+
+    <footer class="pie">
+      <div class="pie-bloque">
+        <p class="pie-titulo">Organiza</p>
+        <div class="pie-logos">
+          <div class="pie-logo pie-logo-oscuro">
+            <img src="CEINZ_blanco.png" alt="CEINZ — Centro de Investigación Zoológica" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="pie-bloque">
+        <p class="pie-titulo">Colaboradores</p>
+        <div class="pie-logos">
+          <div class="pie-logo">
+            <img src="colaboradores_pie/acib.png" alt="ACIB — Asociación para la Conservación e Investigación de la Biodiversidad" loading="lazy">
+          </div>
+          <div class="pie-logo">
+            <img src="colaboradores_pie/ebk.png" alt="EBK Kosñipata" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-fondo" id="modal-aviso" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" aria-describedby="modal-texto">
+    <div class="modal">
+      <button type="button" class="modal-cerrar" id="modal-cerrar" aria-label="Cerrar aviso">&times;</button>
+      <div class="modal-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="9" r="5.2"></circle>
+          <path d="M8.6 13.2 7 21l5-2.6L17 21l-1.6-7.8"></path>
+          <path d="m10.1 9 1.4 1.4 2.6-2.7"></path>
+        </svg>
+      </div>
+      <h2 id="modal-titulo">Evento gratuito con certificado</h2>
+      <p id="modal-texto">La inscripción a <strong>Hablemos de Artrópodos</strong> es <strong>totalmente gratuita</strong>. Para recibir tu certificado necesitas cumplir con un mínimo del <strong>80% de asistencia</strong>.</p>
+      <button type="button" class="btn-entendido" id="modal-entendido">Entendido, quiero inscribirme</button>
     </div>
   </div>
 
@@ -721,6 +909,58 @@
         btnConsultar.textContent = 'Consultar';
       }
     });
+
+    /* ---------- Ventana emergente: evento gratuito con certificado ---------- */
+    const modalAviso = document.getElementById('modal-aviso');
+    const btnCerrarModal = document.getElementById('modal-cerrar');
+    const btnEntendido = document.getElementById('modal-entendido');
+    const btnVerAviso = document.getElementById('btn-ver-aviso');
+    let focoAnterior = null;
+
+    function abrirModal() {
+      if (modalAviso.classList.contains('abierto')) return;
+      focoAnterior = document.activeElement;
+      modalAviso.classList.add('abierto');
+      document.body.classList.add('modal-abierto');
+      btnEntendido.focus();
+    }
+
+    function cerrarModal() {
+      modalAviso.classList.remove('abierto');
+      document.body.classList.remove('modal-abierto');
+      if (focoAnterior && typeof focoAnterior.focus === 'function') focoAnterior.focus();
+    }
+
+    btnEntendido.addEventListener('click', cerrarModal);
+    btnCerrarModal.addEventListener('click', cerrarModal);
+    btnVerAviso.addEventListener('click', abrirModal);
+
+    modalAviso.addEventListener('click', function (e) {
+      if (e.target === modalAviso) cerrarModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!modalAviso.classList.contains('abierto')) return;
+      if (e.key === 'Escape') {
+        cerrarModal();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+
+      const enfocables = modalAviso.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!enfocables.length) return;
+      const primero = enfocables[0];
+      const ultimo = enfocables[enfocables.length - 1];
+      if (e.shiftKey && document.activeElement === primero) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && document.activeElement === ultimo) {
+        e.preventDefault();
+        primero.focus();
+      }
+    });
+
+    abrirModal();
   </script>
 </body>
 </html>
