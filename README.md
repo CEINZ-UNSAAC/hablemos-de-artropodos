@@ -13,8 +13,7 @@ Versión mínima funcional: **un solo `index.html`** (frontend) + **4 archivos `
 ├── CEINZ_blanco.png            # Logo de CEINZ (organiza) para fondos oscuros
 ├── colaboradores_pie/
 │   ├── acib.png                # Logo ACIB (versión optimizada para web)
-│   ├── ebk.png                 # Logo EBK (versión optimizada para web)
-│   └── logo_inia.png           # Logo INIA (versión optimizada para web)
+│   └── ebk.png                 # Logo EBK (versión optimizada para web)
 ├── .gitignore                  # Ignora backend_appscript/
 └── backend_appscript/          # Copiar a Apps Script (no subir a git público)
     ├── Code.gs                 # doPost/doGet, config, despacho
@@ -41,7 +40,7 @@ Al abrir la página se muestra una ventana emergente que anuncia que el evento e
 El pie de página muestra los logos de las instituciones:
 
 - **Organiza:** CEINZ — Centro de Investigación Zoológica (`CEINZ_blanco.png`).
-- **Colaboradores:** ACIB, EBK Kosñipata e INIA (versiones optimizadas en `colaboradores_pie/`).
+- **Colaboradores:** ACIB y EBK Kosñipata (versiones optimizadas en `colaboradores_pie/`).
 
 Si agregas o cambias logos, colócalos en `colaboradores_pie/` y actualiza las rutas dentro de `<footer class="pie">` en `index.html`. Las versiones `acib.png` y `ebk.png` se generaron a partir de los archivos originales para reducir el peso de la página.
 
