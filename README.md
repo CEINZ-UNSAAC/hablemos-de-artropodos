@@ -1,12 +1,13 @@
-# Hablemos de Artrópodos — Inscripción
+# Hablemos de Artrópodos — Asistencia
 
-Versión mínima funcional: **un solo `index.html`** (frontend) + **4 archivos `.gs`** (backend en Google Apps Script).
+Versión actual: **`index.html`** con el formulario de asistencia (inscripciones cerradas) + **5 archivos `.gs`** (backend en Google Apps Script). El formulario de inscripción se conserva en `inscripcion-cerrada.html`.
 
 ## Archivos
 
 ```
 09_Hablemos_de_Artropodos/
-├── index.html                  # Formulario + consulta de inscripción (HTML + CSS + JS)
+├── index.html                  # Registro de asistencia (HTML + CSS + JS)
+├── inscripcion-cerrada.html    # Copia del formulario de inscripción (cerrado)
 ├── fondo.jpg                   # Fondo vertical (imagen del evento)
 ├── logo.png                    # Logo horizontal
 ├── favicon.png                 # Favicon con el logo negro de CEINZ
@@ -23,25 +24,20 @@ Versión mínima funcional: **un solo `index.html`** (frontend) + **4 archivos `
     └── Utilidades.gs           # Hoja, encabezados, guardado en Sheets
 ```
 
-## Campos del formulario
+## Asistencia
 
-- Apellidos y nombres (guía de mayúsculas/minúsculas intercaladas)
-- Tipo de documento + número (DNI: 8 dígitos; otro documento: especificar tipo)
-- Correo electrónico
-- Afiliación (lista desplegable con universidades de Cusco; UNSAAC por defecto; Otro permite escribir)
-- Procedencia (país)
-- Rol / ocupación (Docente, Estudiante, Investigador, Profesional, Otro)
+Las inscripciones están **cerradas**; en `index.html` solo queda el formulario de asistencia. La copia del formulario de inscripción se guardó en `inscripcion-cerrada.html` para referencia.
+
+- El evento es **gratuito** y la asistencia se registra por este medio.
+- Se registra con **documento de identificación**, **sesión** (1, 2 o 3) y **momento** (Inicio o Final).
+- La hora la registra el servidor (Apps Script), no el navegador.
+- Se valida que el documento exista en la hoja `Inscripciones`; si no, muestra error.
+- Se evitan duplicados: mismo documento + sesión + momento solo se guarda una vez.
+- Proyecto Apps Script: `1LAB6vEgFxLsY6HHltrrPqrPc6aBslJFDT8GzFTIfnfCJaQKM4LMv_PCG`.
 
 ## Evento
 
 El evento es **gratuito**. La asistencia se registrará por este medio.
-
-## Asistencia (plan)
-
-- Se registrará asistencia por documento de identificación, validando contra la hoja `Inscripciones`.
-- Se prevén **3 sesiones**, con registro de **inicio** y **final** (hora registrada por el servidor).
-- Propuesta de implementación: una página `asistencia.html` + acción `Asistencia` en Apps Script que guarde filas en una hoja `Asistencias` con: `Fecha/Hora, Sesión, Momento (Inicio/Final), Documento, Nombres`.
-- Proyecto Apps Script: `1LAB6vEgFxLsY6HHltrrPqrPc6aBslJFDT8GzFTIfnfCJaQKM4LMv_PCG`.
 
 ## Colaboradores
 
@@ -99,7 +95,23 @@ No se guardan comprobantes ni vouchers.
 
 ## Consulta
 
-`index.html` incluye una sección "Consultar inscripción". Envía `POST` con `{ "tipo": "Consulta", "documento": "..." }` al mismo `API_URL`. El backend busca la última fila cuyo documento coincida (acepta el número o el formato guardado, ej. `DNI: 12345678`).
+El backend acepta `{ "tipo": "Consulta", "documento": "..." }` en el mismo `API_URL` y busca la última fila cuyo documento coincida (acepta el número o el formato guardado, ej. `DNI: 12345678`). La sección visible de consulta se retiró del `index.html` al cerrar inscripciones.
+
+## Hoja de asistencias
+
+El backend crea/valida la hoja `Asistencias` con estos encabezados:
+
+`ID, FechaHoraServidor, Sesion, Momento, Documento, Nombres, Afiliacion, Estado`
+
+`FechaHoraServidor` se guarda con la zona horaria de la sesión de Apps Script. Cada combinación documento + sesión + momento se registra una sola vez.
+
+## Envío de asistencia
+
+`index.html` envía `POST` con:
+
+```json
+{ "tipo": "Asistencia", "documento": "DNI: 12345678", "sesion": "1", "momento": "Inicio" }
+```
 
 ## Prueba local del frontend
 

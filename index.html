@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hablemos de Artrópodos · Inscripción</title>
+  <title>Hablemos de Artrópodos · Asistencia</title>
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
   <style>
     :root {
@@ -158,9 +158,9 @@
     button:active:not(:disabled) { transform: translateY(1px); }
     button:disabled { opacity: .62; cursor: wait; box-shadow: none; }
 
-    #mensaje, #mensaje-consulta { margin-top: 12px; font-size: .95rem; min-height: 1.4em; }
-    #mensaje.error, #mensaje-consulta.error { color: #fca5a5; }
-    #mensaje.ok, #mensaje-consulta.ok { color: #86efac; }
+    #mensaje { margin-top: 12px; font-size: .95rem; min-height: 1.4em; }
+    #mensaje.error { color: #fca5a5; }
+    #mensaje.ok { color: #86efac; }
 
     /* ---------- Pantalla de éxito ---------- */
     .exito {
@@ -184,27 +184,6 @@
     .btn-sec:hover:not(:disabled) { background: rgba(255, 255, 255, .15); }
 
     .invalid { border-color: #f87171 !important; background: rgba(127, 29, 29, .35) !important; }
-
-    /* ---------- Consulta ---------- */
-    .separador { margin: 30px 0; border: 0; border-top: 1px solid var(--line); }
-    .consulta h2 { margin: 0 0 6px; font-size: 1.3rem; color: var(--ink); }
-    .consulta > p { margin: 0 0 16px; color: var(--muted); font-size: .95rem; }
-    .consulta-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
-    .consulta-row button { width: auto; min-width: 140px; }
-    .resultado-consulta {
-      display: none;
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: rgba(8, 20, 38, .55);
-    }
-    .resultado-consulta.visible { display: block; }
-    .resultado-consulta.ok { border-color: rgba(96, 165, 250, .4); background: rgba(12, 35, 66, .62); }
-    .resultado-consulta.no { border-color: rgba(248, 113, 113, .4); background: rgba(69, 10, 10, .45); }
-    .resultado-consulta h3 { margin: 0 0 10px; font-size: 1.05rem; color: var(--ink); }
-    .resultado-consulta ul { margin: 0; padding-left: 18px; }
-    .resultado-consulta li { margin: 5px 0; }
 
     /* ---------- Botones con efecto voltage ---------- */
     .voltage-button {
@@ -264,10 +243,6 @@
       stroke-dashoffset: 500;
       animation: spark-2 3s linear infinite;
     }
-    .voltage-consultar svg path.line-1,
-    .voltage-consultar svg path.line-2 {
-      filter: url("#volt-glow-consultar");
-    }
     .voltage-button .dots {
       opacity: 0;
       transition: opacity .3s;
@@ -286,9 +261,6 @@
     .voltage-button .dots .dot-3 { top: 0; left: 80%; animation: fly-up 3s linear infinite; animation-delay: 1s; }
     .voltage-button .dots .dot-4 { bottom: 0; left: 30%; animation: fly-down 3s linear infinite; animation-delay: 2.5s; }
     .voltage-button .dots .dot-5 { bottom: 0; left: 65%; animation: fly-down 3s linear infinite; animation-delay: 1.5s; }
-
-    .consulta-row .voltage-button { width: auto; }
-    .consulta-row .voltage-button button { width: auto; min-width: 170px; }
 
     @keyframes spark-1 { to { stroke-dashoffset: -1000; } }
     @keyframes spark-2 { to { stroke-dashoffset: -500; } }
@@ -353,11 +325,7 @@
       h1 { font-size: 1.45rem; }
       .grid { grid-template-columns: 1fr; }
       .field.full { grid-column: auto; }
-      .consulta-row { grid-template-columns: 1fr; }
-      .consulta-row button { width: 100%; }
       .voltage-button button { padding: .85rem 1.25rem; font-size: .98rem; }
-      .consulta-row .voltage-button { width: 100%; }
-      .consulta-row .voltage-button button { width: 100%; }
       .pie { padding: 18px 14px 20px; border-radius: 14px; }
       .pie-logo { height: 92px; padding: 10px 14px; }
       .pie-logo img { max-width: 190px; max-height: 70px; }
@@ -372,87 +340,44 @@
     </header>
     <div class="card">
       <h1>Hablemos de Artrópodos - Experiencias, Avances y Retos</h1>
-      <p class="subtitle">Formulario de inscripción</p>
-      <p class="aviso"><strong>Evento gratuito.</strong> La asistencia se registrará por este medio.</p>
+      <p class="subtitle">Registro de asistencia</p>
+      <p class="aviso"><strong>Evento gratuito.</strong> Inscripciones cerradas. Registra aquí tu asistencia (inicio o final) con tu documento de identificación.</p>
 
       <div id="pantalla-exito" class="exito">
-        <h2>Inscripción registrada</h2>
-        <p id="texto-exito">Tu inscripción fue registrada correctamente.</p>
-        <button type="button" class="btn-sec" id="btn-otra">Registrar otra inscripción</button>
+        <h2>Asistencia registrada</h2>
+        <p id="texto-exito">Tu asistencia fue registrada correctamente.</p>
+        <button type="button" class="btn-sec" id="btn-otra">Registrar otra asistencia</button>
       </div>
 
-      <form id="form-inscripcion" novalidate>
-        <div class="field">
-          <label for="apellidosNombres">Apellidos y nombres</label>
-          <input id="apellidosNombres" name="apellidosNombres" type="text" required autocomplete="name" placeholder="Ej.: García López, Juan Carlos">
-          <div class="help">Escribe con mayúsculas y minúsculas intercaladas (Ej.: García López, Juan Carlos).</div>
-        </div>
-
+      <form id="form-asistencia" novalidate>
         <div class="grid">
+          <div class="field full">
+            <label for="documento">Documento de identificación</label>
+            <input id="documento" name="documento" type="text" required placeholder="Ej.: DNI: 12345678 o 12345678">
+            <div class="help">Ingresa el mismo documento con el que te inscribiste (número o formato guardado, ej. DNI: 12345678).</div>
+          </div>
           <div class="field">
-            <label for="tipoDocumento">Tipo de documento</label>
-            <select id="tipoDocumento" name="tipoDocumento" required>
+            <label for="sesion">Sesión</label>
+            <select id="sesion" name="sesion" required>
               <option value="">Seleccione</option>
-              <option value="DNI" selected>DNI</option>
-              <option value="Carnet de extranjería">Carnet de extranjería</option>
-              <option value="Pasaporte">Pasaporte</option>
-              <option value="Otro">Otro</option>
+              <option value="1">Sesión 1</option>
+              <option value="2">Sesión 2</option>
+              <option value="3">Sesión 3</option>
             </select>
           </div>
-          <div class="field hidden" id="campo-otro-documento">
-            <label for="otroDocumento">Especifique el documento</label>
-            <input id="otroDocumento" name="otroDocumento" type="text" placeholder="Ej.: Cédula, documento nacional...">
-          </div>
           <div class="field">
-            <label for="numeroDocumento">Número de documento</label>
-            <input id="numeroDocumento" name="numeroDocumento" type="text" required inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="8 dígitos">
-            <div class="help" id="ayuda-documento">DNI: debe tener exactamente 8 dígitos.</div>
-          </div>
-          <div class="field">
-            <label for="correo">Correo electrónico</label>
-            <input id="correo" name="correo" type="email" required autocomplete="email" placeholder="correo@ejemplo.com">
-          </div>
-          <div class="field">
-            <label for="afiliacion">Afiliación (institución)</label>
-            <select id="afiliacion" name="afiliacion" required>
+            <label for="momento">Momento</label>
+            <select id="momento" name="momento" required>
               <option value="">Seleccione</option>
-              <option value="UNSAAC" selected>UNSAAC</option>
-              <option value="Universidad Andina del Cusco">Universidad Andina del Cusco</option>
-              <option value="Universidad Tecnológica de los Andes">Universidad Tecnológica de los Andes</option>
-              <option value="Universidad Continental">Universidad Continental</option>
-              <option value="Universidad Global del Cusco">Universidad Global del Cusco</option>
-              <option value="Universidad Nacional Intercultural de Quillabamba">Universidad Nacional Intercultural de Quillabamba</option>
-              <option value="Otro">Otro</option>
+              <option value="Inicio">Inicio</option>
+              <option value="Final">Final</option>
             </select>
-          </div>
-          <div class="field hidden" id="campo-otra-afiliacion">
-            <label for="otraAfiliacion">Especifique la afiliación</label>
-            <input id="otraAfiliacion" name="otraAfiliacion" type="text" placeholder="Universidad, instituto, organización...">
-          </div>
-          <div class="field">
-            <label for="procedencia">Procedencia (país)</label>
-            <input id="procedencia" name="procedencia" type="text" required placeholder="Ej.: Perú">
-          </div>
-          <div class="field">
-            <label for="rol">Rol / ocupación</label>
-            <select id="rol" name="rol" required>
-              <option value="">Seleccione</option>
-              <option value="Docente">Docente</option>
-              <option value="Estudiante">Estudiante</option>
-              <option value="Investigador">Investigador</option>
-              <option value="Profesional">Profesional</option>
-              <option value="Otro">Otro</option>
-            </select>
-          </div>
-          <div class="field hidden" id="campo-otro-rol">
-            <label for="otroRol">Especifique su rol</label>
-            <input id="otroRol" name="otroRol" type="text" placeholder="Especifique">
           </div>
         </div>
 
         <div class="actions">
           <div class="voltage-button voltage-enviar">
-            <button type="submit" id="btn-enviar">Enviar inscripción</button>
+            <button type="submit" id="btn-enviar">Registrar asistencia</button>
             <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234.6 61.3" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <filter id="volt-glow-enviar">
                 <feGaussianBlur class="blur" result="coloredBlur" stdDeviation="2"></feGaussianBlur>
@@ -480,50 +405,6 @@
           <div id="mensaje" aria-live="polite"></div>
         </div>
       </form>
-
-      <hr class="separador">
-
-      <section class="consulta" aria-labelledby="titulo-consulta">
-        <h2 id="titulo-consulta">Consultar inscripción</h2>
-        <p>Ingresa tu documento de identificación para verificar si tu inscripción está registrada.</p>
-        <form id="form-consulta" novalidate>
-          <div class="consulta-row">
-            <div class="field" style="margin-bottom:0;">
-              <label for="consulta-documento">Documento de identificación</label>
-              <input id="consulta-documento" type="text" required placeholder="Ej.: DNI: 12345678 o 12345678">
-              <div class="help">Puedes ingresar el número o el formato guardado (ej. DNI: 12345678).</div>
-            </div>
-            <div class="voltage-button voltage-consultar">
-              <button type="submit" id="btn-consultar">Consultar</button>
-              <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234.6 61.3" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <filter id="volt-glow-consultar">
-                <feGaussianBlur class="blur" result="coloredBlur" stdDeviation="2"></feGaussianBlur>
-                <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="0.3" result="turbulence"></feTurbulence>
-                <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="30" xChannelSelector="R" yChannelSelector="G" result="displace"></feDisplacementMap>
-                <feMerge>
-                  <feMergeNode in="coloredBlur"></feMergeNode>
-                  <feMergeNode in="coloredBlur"></feMergeNode>
-                  <feMergeNode in="coloredBlur"></feMergeNode>
-                  <feMergeNode in="displace"></feMergeNode>
-                  <feMergeNode in="SourceGraphic"></feMergeNode>
-                </feMerge>
-              </filter>
-              <path class="voltage line-1" d="m216.3 51.2c-3.7 0-3.7-1.1-7.3-1.1-3.7 0-3.7 6.8-7.3 6.8-3.7 0-3.7-4.6-7.3-4.6-3.7 0-3.7 3.6-7.3 3.6-3.7 0-3.7-0.9-7.3-0.9-3.7 0-3.7-2.7-7.3-2.7-3.7 0-3.7 7.8-7.3 7.8-3.7 0-3.7-4.9-7.3-4.9-3.7 0-3.7-7.8-7.3-7.8-3.7 0-3.7-1.1-7.3-1.1-3.7 0-3.7 3.1-7.3 3.1-3.7 0-3.7 10.9-7.3 10.9-3.7 0-3.7-12.5-7.3-12.5-3.7 0-3.7 4.6-7.3 4.6-3.7 0-3.7 4.5-7.3 4.5-3.7 0-3.7 3.6-7.3 3.6-3.7 0-3.7-10-7.3-10-3.7 0-3.7-0.4-7.3-0.4-3.7 0-3.7 2.3-7.3 2.3-3.7 0-3.7 7.1-7.3 7.1-3.7 0-3.7-11.2-7.3-11.2-3.7 0-3.7 3.5-7.3 3.5-3.7 0-3.7 3.6-7.3 3.6-3.7 0-3.7-2.9-7.3-2.9-3.7 0-3.7 8.4-7.3 8.4-3.7 0-3.7-14.6-7.3-14.6-3.7 0-3.7 5.8-7.3 5.8-2.2 0-3.8-0.4-5.5-1.5-1.8-1.1-1.8-2.9-2.9-4.8-1-1.8 1.9-2.7 1.9-4.8 0-3.4-2.1-3.4-2.1-6.8s-9.9-3.4-9.9-6.8 8-3.4 8-6.8c0-2.2 2.1-2.4 3.1-4.2 1.1-1.8 0.2-3.9 2-5 1.8-1 3.1-7.9 5.3-7.9 3.7 0 3.7 0.9 7.3 0.9 3.7 0 3.7 6.7 7.3 6.7 3.7 0 3.7-1.8 7.3-1.8 3.7 0 3.7-0.6 7.3-0.6 3.7 0 3.7-7.8 7.3-7.8h7.3c3.7 0 3.7 4.7 7.3 4.7 3.7 0 3.7-1.1 7.3-1.1 3.7 0 3.7 11.6 7.3 11.6 3.7 0 3.7-2.6 7.3-2.6 3.7 0 3.7-12.9 7.3-12.9 3.7 0 3.7 10.9 7.3 10.9 3.7 0 3.7 1.3 7.3 1.3 3.7 0 3.7-8.7 7.3-8.7 3.7 0 3.7 11.5 7.3 11.5 3.7 0 3.7-1.4 7.3-1.4 3.7 0 3.7-2.6 7.3-2.6 3.7 0 3.7-5.8 7.3-5.8 3.7 0 3.7-1.3 7.3-1.3 3.7 0 3.7 6.6 7.3 6.6s3.7-9.3 7.3-9.3c3.7 0 3.7 0.2 7.3 0.2 3.7 0 3.7 8.5 7.3 8.5 3.7 0 3.7 0.2 7.3 0.2 3.7 0 3.7-1.5 7.3-1.5 3.7 0 3.7 1.6 7.3 1.6s3.7-5.1 7.3-5.1c2.2 0 0.6 9.6 2.4 10.7s4.1-2 5.1-0.1c1 1.8 10.3 2.2 10.3 4.3 0 3.4-10.7 3.4-10.7 6.8s1.2 3.4 1.2 6.8 1.9 3.4 1.9 6.8c0 2.2 7.2 7.7 6.2 9.5-1.1 1.8-12.3-6.5-14.1-5.5-1.7 0.9-0.1 6.2-2.2 6.2z" fill="transparent" stroke="#fff"></path>
-              <path class="voltage line-2" d="m216.3 52.1c-3 0-3-0.5-6-0.5s-3 3-6 3-3-2-6-2-3 1.6-6 1.6-3-0.4-6-0.4-3-1.2-6-1.2-3 3.4-6 3.4-3-2.2-6-2.2-3-3.4-6-3.4-3-0.5-6-0.5-3 1.4-6 1.4-3 4.8-6 4.8-3-5.5-6-5.5-3 2-6 2-3 2-6 2-3 1.6-6 1.6-3-4.4-6-4.4-3-0.2-6-0.2-3 1-6 1-3 3.1-6 3.1-3-4.9-6-4.9-3 1.5-6 1.5-3 1.6-6 1.6-3-1.3-6-1.3-3 3.7-6 3.7-3-6.4-6-6.4-3 2.5-6 2.5h-6c-3 0-3-0.6-6-0.6s-3-1.4-6-1.4-3 0.9-6 0.9-3 4.3-6 4.3-3-3.5-6-3.5c-2.2 0-3.4-1.3-5.2-2.3-1.8-1.1-3.6-1.5-4.6-3.3s-4.4-3.5-4.4-5.7c0-3.4 0.4-3.4 0.4-6.8s2.9-3.4 2.9-6.8-0.8-3.4-0.8-6.8c0-2.2 0.3-4.2 1.3-5.9 1.1-1.8 0.8-6.2 2.6-7.3 1.8-1 5.5-2 7.7-2 3 0 3 2 6 2s3-0.5 6-0.5 3 5.1 6 5.1 3-1.1 6-1.1 3-5.6 6-5.6 3 4.8 6 4.8 3 0.6 6 0.6 3-3.8 6-3.8 3 5.1 6 5.1 3-0.6 6-0.6 3-1.2 6-1.2 3-2.6 6-2.6 3-0.6 6-0.6 3 2.9 6 2.9 3-4.1 6-4.1 3 0.1 6 0.1 3 3.7 6 3.7 3 0.1 6 0.1 3-0.6 6-0.6 3 0.7 6 0.7 3-2.2 6-2.2 3 4.4 6 4.4 3-1.7 6-1.7 3-4 6-4 3 4.7 6 4.7 3-0.5 6-0.5 3-0.8 6-0.8 3-3.8 6-3.8 3 6.3 6 6.3 3-4.8 6-4.8 3 1.9 6 1.9 3-1.9 6-1.9 3 1.3 6 1.3c2.2 0 5-0.5 6.7 0.5 1.8 1.1 2.4 4 3.5 5.8 1 1.8 0.3 3.7 0.3 5.9 0 3.4 3.4 3.4 3.4 6.8s-3.3 3.4-3.3 6.8 4 3.4 4 6.8c0 2.2-6 2.7-7 4.4-1.1 1.8 1.1 6.7-0.7 7.7-1.6 0.8-4.7-1.1-6.8-1.1z" fill="transparent" stroke="#fff"></path>
-            </svg>
-              <div class="dots">
-              <div class="dot dot-1"></div>
-              <div class="dot dot-2"></div>
-              <div class="dot dot-3"></div>
-              <div class="dot dot-4"></div>
-              <div class="dot dot-5"></div>
-            </div>
-            </div>
-          </div>
-          <div id="mensaje-consulta" aria-live="polite"></div>
-        </form>
-        <div id="resultado-consulta" class="resultado-consulta"></div>
-      </section>
     </div>
 
     <footer class="pie">
@@ -556,145 +437,54 @@
     // Reemplaza con la URL /exec de tu Web App de Google Apps Script.
     const API_URL = 'https://script.google.com/macros/s/AKfycbwpG72SBHDh9y8xKhXLiE45b0QQzouPqshZeUYJoosLIX_OFgGux6pO5q40trNoBEwb/exec';
 
-    const form = document.getElementById('form-inscripcion');
+    const form = document.getElementById('form-asistencia');
     const mensaje = document.getElementById('mensaje');
     const btnEnviar = document.getElementById('btn-enviar');
     const exito = document.getElementById('pantalla-exito');
-    const rol = document.getElementById('rol');
-    const campoOtroRol = document.getElementById('campo-otro-rol');
-    const otroRol = document.getElementById('otroRol');
-    const tipoDocumento = document.getElementById('tipoDocumento');
-    const campoOtroDocumento = document.getElementById('campo-otro-documento');
-    const otroDocumento = document.getElementById('otroDocumento');
-    const numeroDocumento = document.getElementById('numeroDocumento');
-    const ayudaDocumento = document.getElementById('ayuda-documento');
-    const afiliacion = document.getElementById('afiliacion');
-    const campoOtraAfiliacion = document.getElementById('campo-otra-afiliacion');
-    const otraAfiliacion = document.getElementById('otraAfiliacion');
-
-    function actualizarRol() {
-      const esOtro = rol.value === 'Otro';
-      campoOtroRol.classList.toggle('hidden', !esOtro);
-      otroRol.required = esOtro;
-      if (!esOtro) otroRol.value = '';
-    }
-
-    function actualizarDocumento() {
-      const tipo = tipoDocumento.value;
-      const esOtro = tipo === 'Otro';
-      campoOtroDocumento.classList.toggle('hidden', !esOtro);
-      otroDocumento.required = esOtro;
-      if (!esOtro) otroDocumento.value = '';
-
-      if (tipo === 'DNI') {
-        numeroDocumento.required = true;
-        numeroDocumento.maxLength = 8;
-        numeroDocumento.pattern = '[0-9]{8}';
-        numeroDocumento.inputMode = 'numeric';
-        numeroDocumento.placeholder = '8 dígitos';
-        ayudaDocumento.textContent = 'DNI: debe tener exactamente 8 dígitos.';
-      } else {
-        numeroDocumento.required = true;
-        numeroDocumento.removeAttribute('maxLength');
-        numeroDocumento.removeAttribute('pattern');
-        numeroDocumento.inputMode = 'text';
-        numeroDocumento.placeholder = 'Número de documento';
-        ayudaDocumento.textContent = esOtro
-          ? 'Ingresa el número del documento especificado.'
-          : 'Ingresa el número del documento seleccionado.';
-      }
-    }
-
-    function actualizarAfiliacion() {
-      const esOtro = afiliacion.value === 'Otro';
-      campoOtraAfiliacion.classList.toggle('hidden', !esOtro);
-      otraAfiliacion.required = esOtro;
-      if (!esOtro) otraAfiliacion.value = '';
-    }
-
-    rol.addEventListener('change', actualizarRol);
-    tipoDocumento.addEventListener('change', actualizarDocumento);
-    afiliacion.addEventListener('change', actualizarAfiliacion);
-    actualizarRol();
-    actualizarDocumento();
-    actualizarAfiliacion();
+    const documento = document.getElementById('documento');
+    const sesion = document.getElementById('sesion');
+    const momento = document.getElementById('momento');
 
     function setMensaje(texto, tipo) {
       mensaje.textContent = texto || '';
       mensaje.className = tipo || '';
     }
 
-    function marcarInvalido(el, malo) {
-      el.classList.toggle('invalid', !!malo);
-      return !!malo;
+    function marcar(input, invalido) {
+      input.classList.toggle('invalid', !!invalido);
+    }
+
+    async function enviarApi(datos) {
+      if (API_URL.includes('REEMPLAZAR_')) {
+        throw new Error('Configura API_URL en el código con la URL /exec de tu Web App.');
+      }
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(datos)
+      });
+      const text = await res.text();
+      let data;
+      try { data = JSON.parse(text); } catch (e) { throw new Error('Respuesta no válida del servidor.'); }
+      return data;
     }
 
     function validar() {
-      let primero = null;
-      const visibles = Array.from(form.querySelectorAll('input, select')).filter(function (el) {
-        return !el.closest('.hidden');
-      });
+      let ok = true;
+      const doc = documento.value.trim();
+      marcar(documento, !doc);
+      if (!doc) ok = false;
 
-      visibles.forEach(function (el) { el.classList.remove('invalid'); });
+      const sesionOk = ['1', '2', '3'].includes(sesion.value);
+      marcar(sesion, !sesionOk);
+      if (!sesionOk) ok = false;
 
-      for (const el of visibles) {
-        const valor = String(el.value || '').trim();
-        let malo = false;
+      const momentoOk = ['Inicio', 'Final'].includes(momento.value);
+      marcar(momento, !momentoOk);
+      if (!momentoOk) ok = false;
 
-        if (el.hasAttribute('required') && !valor) malo = true;
-        if (!malo && el.type === 'email' && valor && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor)) malo = true;
-        if (!malo && el.id === 'numeroDocumento' && tipoDocumento.value === 'DNI' && !/^[0-9]{8}$/.test(valor)) malo = true;
-        if (!malo && el.id === 'numeroDocumento' && tipoDocumento.value !== 'DNI' && valor.length < 4) malo = true;
-        if (!malo && el.id === 'apellidosNombres' && valor.length < 5) malo = true;
-        if (!malo && el.id === 'procedencia' && valor.length < 2) malo = true;
-
-        if (marcarInvalido(el, malo) && !primero) primero = el;
-      }
-
-      if (primero) {
-        primero.focus();
-        if (primero.id === 'numeroDocumento' && tipoDocumento.value === 'DNI') {
-          setMensaje('El DNI debe tener exactamente 8 dígitos.', 'error');
-        } else if (primero.type === 'email') {
-          setMensaje('Ingresa un correo electrónico válido.', 'error');
-        } else {
-          setMensaje('Completa correctamente los campos marcados en rojo.', 'error');
-        }
-        return false;
-      }
-      return true;
-    }
-
-    form.addEventListener('input', function (e) {
-      const el = e.target;
-      if (!(el instanceof HTMLElement)) return;
-      if (el.classList.contains('invalid')) el.classList.remove('invalid');
-    });
-    form.addEventListener('change', function (e) {
-      const el = e.target;
-      if (!(el instanceof HTMLElement)) return;
-      if (el.classList.contains('invalid')) el.classList.remove('invalid');
-    });
-
-    document.getElementById('btn-otra').addEventListener('click', function () {
-      form.reset();
-      actualizarRol();
-      actualizarDocumento();
-      actualizarAfiliacion();
-      setMensaje('', '');
-      form.querySelectorAll('.invalid').forEach(function (el) { el.classList.remove('invalid'); });
-      exito.classList.remove('visible');
-      form.style.display = '';
-    });
-
-    async function enviarApi(payload) {
-      const resp = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      if (!resp.ok) throw new Error('Error de red: ' + resp.status);
-      return await resp.json();
+      if (!ok) setMensaje('Revisa los campos marcados.', 'error');
+      return ok;
     }
 
     form.addEventListener('submit', async function (e) {
@@ -703,98 +493,39 @@
       if (!validar()) return;
 
       btnEnviar.disabled = true;
-      btnEnviar.textContent = 'Enviando...';
+      btnEnviar.textContent = 'Registrando...';
       try {
-        const rolValor = rol.value === 'Otro' ? otroRol.value.trim() : rol.value;
-        const tipoDocValor = tipoDocumento.value === 'Otro' ? otroDocumento.value.trim() : tipoDocumento.value;
-        const docValor = tipoDocValor + ': ' + numeroDocumento.value.trim();
-        const afiliacionValor = afiliacion.value === 'Otro' ? otraAfiliacion.value.trim() : afiliacion.value;
         const datos = {
-          tipo: 'Participante',
-          apellidosNombres: document.getElementById('apellidosNombres').value.trim(),
-          dni: docValor,
-          correo: document.getElementById('correo').value.trim(),
-          afiliacion: afiliacionValor,
-          procedencia: document.getElementById('procedencia').value.trim(),
-          rol: rolValor
+          tipo: 'Asistencia',
+          documento: documento.value.trim(),
+          sesion: sesion.value,
+          momento: momento.value
         };
 
         const resultado = await enviarApi(datos);
-        if (!resultado.ok) throw new Error(resultado.mensaje || 'No se pudo registrar la inscripción.');
+        if (!resultado.ok) throw new Error(resultado.mensaje || 'No se pudo registrar la asistencia.');
 
-        document.getElementById('texto-exito').textContent = resultado.mensaje || 'Tu inscripción fue registrada correctamente.';
+        const nombre = resultado.nombres ? (' (' + resultado.nombres + ')') : '';
+        const detalle = [resultado.sesion ? ('Sesión ' + resultado.sesion) : null, resultado.momento || null, resultado.hora || null].filter(Boolean).join(' · ');
+        document.getElementById('texto-exito').textContent = (resultado.mensaje || 'Tu asistencia fue registrada correctamente.') + nombre + (detalle ? ' — ' + detalle : '');
         form.style.display = 'none';
         exito.classList.add('visible');
       } catch (err) {
         setMensaje('Error: ' + err.message, 'error');
       } finally {
         btnEnviar.disabled = false;
-        btnEnviar.textContent = 'Enviar inscripción';
+        btnEnviar.textContent = 'Registrar asistencia';
       }
     });
 
-    const formConsulta = document.getElementById('form-consulta');
-    const inputConsulta = document.getElementById('consulta-documento');
-    const btnConsultar = document.getElementById('btn-consultar');
-    const mensajeConsulta = document.getElementById('mensaje-consulta');
-    const resultadoConsulta = document.getElementById('resultado-consulta');
-
-    function setMensajeConsulta(texto, tipo) {
-      mensajeConsulta.textContent = texto || '';
-      mensajeConsulta.className = tipo || '';
-      mensajeConsulta.style.marginTop = '10px';
-      mensajeConsulta.style.fontSize = '.95rem';
-      mensajeConsulta.style.color = tipo === 'error' ? '#b91c1c' : (tipo === 'ok' ? '#166534' : '');
-    }
-
-    function mostrarResultadoConsulta(data) {
-      resultadoConsulta.className = 'resultado-consulta visible ' + (data.encontrado ? 'ok' : 'no');
-      if (!data.encontrado) {
-        resultadoConsulta.innerHTML = '<h3>No se encontró inscripción</h3><p style="margin:0;color:#5f6b7a;">No hay un registro con ese documento. Verifica el número o formato.</p>';
-        return;
-      }
-      const items = [
-        ['Nombre', data.nombres || '—'],
-        ['Documento', data.documento || '—'],
-        ['Afiliación', data.afiliacion || '—'],
-        ['Rol', data.rol || '—'],
-        ['Estado', data.estado || 'Registrado']
-      ];
-      resultadoConsulta.innerHTML = '<h3>Inscripción encontrada</h3><ul>' + items.map(function (it) {
-        return '<li><strong>' + it[0] + ':</strong> ' + String(it[1]).replace(/</g, '&lt;') + '</li>';
-      }).join('') + '</ul>';
-    }
-
-    formConsulta.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      setMensajeConsulta('', '');
-      resultadoConsulta.className = 'resultado-consulta';
-      resultadoConsulta.innerHTML = '';
-      inputConsulta.classList.remove('invalid');
-
-      const doc = inputConsulta.value.trim();
-      if (!doc) {
-        inputConsulta.classList.add('invalid');
-        setMensajeConsulta('Ingresa tu documento de identificación.', 'error');
-        inputConsulta.focus();
-        return;
-      }
-
-      btnConsultar.disabled = true;
-      btnConsultar.textContent = 'Consultando...';
-      try {
-        const data = await enviarApi({ tipo: 'Consulta', documento: doc });
-        if (!data.ok) throw new Error(data.mensaje || 'No se pudo consultar.');
-        setMensajeConsulta('', '');
-        mostrarResultadoConsulta(data);
-      } catch (err) {
-        setMensajeConsulta('Error: ' + err.message, 'error');
-      } finally {
-        btnConsultar.disabled = false;
-        btnConsultar.textContent = 'Consultar';
-      }
+    document.getElementById('btn-otra').addEventListener('click', function () {
+      form.reset();
+      [documento, sesion, momento].forEach(function (el) { el.classList.remove('invalid'); });
+      setMensaje('', '');
+      form.style.display = '';
+      exito.classList.remove('visible');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-
   </script>
 </body>
 </html>
