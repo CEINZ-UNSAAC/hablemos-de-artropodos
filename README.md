@@ -34,7 +34,14 @@ Versión mínima funcional: **un solo `index.html`** (frontend) + **4 archivos `
 
 ## Evento
 
-El evento es **gratuito**.
+El evento es **gratuito**. La asistencia se registrará por este medio.
+
+## Asistencia (plan)
+
+- Se registrará asistencia por documento de identificación, validando contra la hoja `Inscripciones`.
+- Se prevén **3 sesiones**, con registro de **inicio** y **final** (hora registrada por el servidor).
+- Propuesta de implementación: una página `asistencia.html` + acción `Asistencia` en Apps Script que guarde filas en una hoja `Asistencias` con: `Fecha/Hora, Sesión, Momento (Inicio/Final), Documento, Nombres`.
+- Proyecto Apps Script: `1LAB6vEgFxLsY6HHltrrPqrPc6aBslJFDT8GzFTIfnfCJaQKM4LMv_PCG`.
 
 ## Colaboradores
 
