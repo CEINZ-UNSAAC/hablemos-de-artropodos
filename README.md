@@ -30,8 +30,8 @@ Las inscripciones están **cerradas**; en `index.html` solo queda el formulario 
 
 - El evento es **gratuito** y la asistencia se registra por este medio.
 - Sesiones: **17 (hoy)** y **18 (mañana)**. Momento: **Inicio** o **Final**.
-- Se pide **clave de asistencia**; se valida contra la hoja `Claves` (6 claves de insectos) en el servidor.
-- Claves iniciales: `ARACNE`, `ESCARABAJO`, `MARIPOSA`, `HORMIGA`, `ABEJA`, `LIBELULA`. La primera palabra/clave es `ARACNE`.
+- Se pide **clave de asistencia**; se valida contra la hoja `Claves` (8 claves de insectos) en el servidor.
+- Claves iniciales: 3 para el 17 (`AXM71V`, `QRJ42D`, `ZPT95K`), 3 para el 18 (`TKF38B`, `JWN64M`, `VDS27R`) y 2 comodines (`CYR50L`, `MPH83N`).
 - Para cambiar claves: edita la hoja `Claves` en el Google Sheet y vuelve a implementar la Web App.
 - La hora la registra el servidor (Apps Script), no el navegador.
 - Se valida que el documento exista en la hoja `Inscripciones`; si no, muestra error.
@@ -114,14 +114,14 @@ El backend crea/valida la hoja `Claves` con estos encabezados:
 
 `Clave, Sesion, Momento, Estado`
 
-Si `Sesion` o `Momento` están vacíos, la clave sirve para cualquier sesión/momento. `Estado` en `Inactiva` la deshabilita. El código la llena la primera vez con las 6 claves de insectos.
+Si `Sesion` o `Momento` están vacíos, la clave sirve para cualquier sesión/momento. `Estado` en `Inactiva` la deshabilita. El código la llena la primera vez con las 8 claves de insectos.
 
 ## Envío de asistencia
 
 `index.html` envía `POST` con:
 
 ```json
-{ "tipo": "Asistencia", "documento": "DNI: 12345678", "sesion": "17", "momento": "Inicio", "clave": "ARACNE" }
+{ "tipo": "Asistencia", "documento": "DNI: 12345678", "sesion": "17", "momento": "Inicio", "clave": "AXM71V" }
 ```
 
 ## Prueba local del frontend
