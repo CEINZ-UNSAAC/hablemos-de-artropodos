@@ -21,6 +21,7 @@ Versión actual: **`index.html`** con el formulario de asistencia (inscripciones
     ├── Code.gs                 # doPost/doGet, config, despacho
     ├── Registro.gs             # Validación y registro
     ├── Consulta.gs             # Consulta por documento de identificación
+    ├── Asistencia.gs           # Claves, horarios y registro de asistencia
     └── Utilidades.gs           # Hoja, encabezados, guardado en Sheets
 ```
 
@@ -33,15 +34,16 @@ Las inscripciones están **cerradas**; en `index.html` solo queda el formulario 
 - Registros permitidos:
   - **17 de diciembre:** Inicio (14:00-15:00), Medio (16:30-17:30) y Final (19:00-20:00).
   - **18 de diciembre:** Inicio (07:30-08:30) y Final (13:00-13:30).
-- Se pide **clave de asistencia**; se valida contra la hoja `Claves` (8 claves de insectos) en el servidor.
+- Se pide **clave de asistencia**; se valida en el servidor contra la hoja `Claves` (8 claves de insectos). Solo funciona una clave exacta, activa y válida para la sesión/momento elegidos (los comodines sirven para cualquier sesión/momento).
 - Claves iniciales: 3 para el 17 (`AXM71V`, `QRJ42D`, `ZPT95K`), 3 para el 18 (`TKF38B`, `JWN64M`, `VDS27R`) y 2 comodines (`CYR50L`, `MPH83N`).
 - Para crear la hoja: ejecuta `configurarHojaClaves()` en Apps Script (o `clasp run configurarHojaClaves`). Devuelve la URL de la hoja para editar las claves.
 - Para cambiar claves: edita la hoja `Claves` en el Google Sheet; no necesitas nueva implementación si solo cambias valores.
-- La hora la registra el servidor (Apps Script), no el navegador.
+- La hora la registra el servidor (Apps Script, `America/Lima`), no el navegador.
 - Se valida que el documento exista en la hoja `Inscripciones`; si no, muestra error.
 - Se evitan duplicados: mismo documento + sesión + momento solo se guarda una vez.
+- El registro se abre 10 minutos antes de cada horario. Si pasan 15 minutos desde el inicio, el registro se guarda como **tarde**; si ya pasaron 30 minutos desde el fin, el registro se cierra. Solo se acepta la fecha de la sesión elegida (17 o 18 de diciembre de 2026).
 - Proyecto Apps Script: `1LAB6vEgFxLsY6HHltrrPqrPc6aBslJFDT8GzFTIfnfCJaQKM4LMv_PCG`.
-- Implementación activa: `@10` (`asistencia-claves-final-2026-12-17`). URL `/exec` ya actualizada en `index.html`.
+- Implementación activa: `@13` (`asistencia-clave-horario-v2-2026-12-17`). URL `/exec` ya actualizada en `index.html`.
 
 ## Evento
 
@@ -85,7 +87,7 @@ const CONFIG = {
 ## Despliegue del backend
 
 1. Abre el proyecto de Apps Script.
-2. Copia/pega `Code.gs`, `Registro.gs`, `Consulta.gs`, `Utilidades.gs`.
+2. Copia/pega `Code.gs`, `Registro.gs`, `Consulta.gs`, `Asistencia.gs` y `Utilidades.gs`.
 3. Rellena `SPREADSHEET_ID` en `Code.gs`.
 4. Despliega como **Web App**.
    - Ejecutar como: tu cuenta.
@@ -112,7 +114,7 @@ El backend crea/valida la hoja `Asistencias` con estos encabezados:
 
 `ID, FechaHoraServidor, Sesion, Momento, Documento, Nombres, Afiliacion, Estado`
 
-`FechaHoraServidor` se guarda con la zona horaria de la sesión de Apps Script. Cada combinación documento + sesión + momento se registra una sola vez.
+`FechaHoraServidor` se guarda con la zona horaria de la sesión de Apps Script (`America/Lima`). Cada combinación documento + sesión + momento se registra una sola vez. `Estado` es `Registrado` o `Registrado (tarde)` cuando el registro se hizo fuera del horario normal.
 
 ## Hoja de claves
 

@@ -204,6 +204,28 @@
       box-shadow: 0 0 0 1px rgba(89, 120, 243, .2), 0 10px 24px rgba(2, 8, 20, .45);
       transition: background .3s, border-color .3s;
     }
+    /* Botón principal de asistencia: más grande y fácil de encontrar. */
+    .voltage-button.btn-asistencia-destacado { max-width: 460px; margin: 0 auto; }
+    .voltage-button button.btn-asistencia {
+      font-size: 1.18rem;
+      padding: 1.1rem 1.2rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      border-width: 4px;
+      border-color: #8ca2ff;
+      background: #111a4d;
+      box-shadow: 0 0 0 4px rgba(89, 120, 243, .22), 0 16px 34px rgba(22, 56, 180, .5);
+    }
+    .voltage-button button.btn-asistencia:hover:not(:disabled) {
+      background: #18236b;
+      border-color: #b3c2ff;
+    }
+    .btn-asistencia-note {
+      margin: 12px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+    }
     .voltage-button button:hover:not(:disabled) {
       background: #0f1c53;
       border-color: #7d95ff;
@@ -341,7 +363,7 @@
     <div class="card">
       <h1>Hablemos de Artrópodos - Experiencias, Avances y Retos</h1>
       <p class="subtitle">Registro de asistencia</p>
-      <p class="aviso"><strong>Evento gratuito.</strong> Inscripciones cerradas. Registra tu asistencia con tu documento, la fecha de la sesión y la clave que te den en el evento. :V</p>
+      <p class="aviso"><strong>Evento gratuito.</strong> Inscripciones cerradas. Registra tu asistencia con tu documento, la fecha de la sesión y la clave que te den en el evento. El registro abre 10 minutos antes de cada horario; si te registras tarde, quedará marcado como tal. :V</p>
 
       <div id="pantalla-exito" class="exito">
         <h2>Asistencia registrada</h2>
@@ -379,8 +401,8 @@
         </div>
 
         <div class="actions">
-          <div class="voltage-button voltage-enviar">
-            <button type="submit" id="btn-enviar">Registrar asistencia</button>
+          <div class="voltage-button voltage-enviar btn-asistencia-destacado">
+            <button type="submit" id="btn-enviar" class="btn-asistencia">✅ Registrar asistencia</button>
             <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234.6 61.3" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <filter id="volt-glow-enviar">
                 <feGaussianBlur class="blur" result="coloredBlur" stdDeviation="2"></feGaussianBlur>
@@ -405,6 +427,7 @@
               <div class="dot dot-5"></div>
             </div>
           </div>
+          <p class="btn-asistencia-note">Registra tu asistencia al llegar a cada sesión.</p>
           <div id="mensaje" aria-live="polite"></div>
         </div>
       </form>
@@ -439,7 +462,7 @@
   <script>
     // Reemplaza con la URL /exec de tu Web App de Google Apps Script.
     // Nota: no me pagaron lo suficiente para poner la clave aquí :V
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwrXENzz2cNuUGGF6q0u0M6WzLlaU1JhS5wrqqC26uh8vnLSk_qC6-Tzok_2LBMizW3/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyVJci9JaEV08FjyjbO4x0n03__5uswmEECvZgGrbTtxyc0ShM7aILvj9mV-OMLZAA6/exec';
 
     const form = document.getElementById('form-asistencia');
     const mensaje = document.getElementById('mensaje');
@@ -547,7 +570,12 @@
         if (!resultado.ok) throw new Error(resultado.mensaje || 'No se pudo registrar la asistencia.');
 
         const nombre = resultado.nombres ? (' (' + resultado.nombres + ')') : '';
-        const detalle = [resultado.sesion ? ('Sesión ' + resultado.sesion) : null, resultado.momento || null, resultado.hora || null].filter(Boolean).join(' · ');
+        const detalle = [
+          resultado.sesion ? ('Sesión ' + resultado.sesion + ' de diciembre') : null,
+          resultado.momento || null,
+          resultado.hora || null,
+          resultado.estado && resultado.estado !== 'Registrado' ? resultado.estado : null
+        ].filter(Boolean).join(' · ');
         document.getElementById('texto-exito').textContent = (resultado.mensaje || 'Tu asistencia fue registrada correctamente.') + nombre + (detalle ? ' — ' + detalle : '');
         form.style.display = 'none';
         exito.classList.add('visible');
@@ -555,7 +583,7 @@
         setMensaje('Error: ' + err.message, 'error');
       } finally {
         btnEnviar.disabled = false;
-        btnEnviar.textContent = 'Registrar asistencia';
+        btnEnviar.textContent = '✅ Registrar asistencia';
       }
     });
 
