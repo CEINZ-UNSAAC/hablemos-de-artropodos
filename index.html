@@ -341,7 +341,7 @@
     <div class="card">
       <h1>Hablemos de Artrópodos - Experiencias, Avances y Retos</h1>
       <p class="subtitle">Registro de asistencia</p>
-      <p class="aviso"><strong>Evento gratuito.</strong> Inscripciones cerradas. Registra aquí tu asistencia (inicio o final) con tu documento de identificación.</p>
+      <p class="aviso"><strong>Evento gratuito.</strong> Inscripciones cerradas. Registra tu asistencia con tu documento, la fecha de la sesión y la clave que te den en el evento. :V</p>
 
       <div id="pantalla-exito" class="exito">
         <h2>Asistencia registrada</h2>
@@ -360,9 +360,8 @@
             <label for="sesion">Sesión</label>
             <select id="sesion" name="sesion" required>
               <option value="">Seleccione</option>
-              <option value="1">Sesión 1</option>
-              <option value="2">Sesión 2</option>
-              <option value="3">Sesión 3</option>
+              <option value="17">17 — Hoy</option>
+              <option value="18">18 — Mañana</option>
             </select>
           </div>
           <div class="field">
@@ -372,6 +371,11 @@
               <option value="Inicio">Inicio</option>
               <option value="Final">Final</option>
             </select>
+          </div>
+          <div class="field full">
+            <label for="clave">Clave de asistencia</label>
+            <input id="clave" name="clave" type="text" required autocomplete="off" placeholder="Ej.: ARACNE">
+            <div class="help">Clave de 6 letras; la primera palabra/clave es <strong>ARACNE</strong>. La clave se valida contra la hoja "Claves" en el servidor.</div>
           </div>
         </div>
 
@@ -435,6 +439,7 @@
 
   <script>
     // Reemplaza con la URL /exec de tu Web App de Google Apps Script.
+    // Nota: no me pagaron lo suficiente para poner la clave aquí :V
     const API_URL = 'https://script.google.com/macros/s/AKfycbwpG72SBHDh9y8xKhXLiE45b0QQzouPqshZeUYJoosLIX_OFgGux6pO5q40trNoBEwb/exec';
 
     const form = document.getElementById('form-asistencia');
@@ -444,6 +449,7 @@
     const documento = document.getElementById('documento');
     const sesion = document.getElementById('sesion');
     const momento = document.getElementById('momento');
+    const clave = document.getElementById('clave');
 
     function setMensaje(texto, tipo) {
       mensaje.textContent = texto || '';
@@ -475,13 +481,17 @@
       marcar(documento, !doc);
       if (!doc) ok = false;
 
-      const sesionOk = ['1', '2', '3'].includes(sesion.value);
+      const sesionOk = ['17', '18'].includes(sesion.value);
       marcar(sesion, !sesionOk);
       if (!sesionOk) ok = false;
 
       const momentoOk = ['Inicio', 'Final'].includes(momento.value);
       marcar(momento, !momentoOk);
       if (!momentoOk) ok = false;
+
+      const claveOk = clave.value.trim().length > 0;
+      marcar(clave, !claveOk);
+      if (!claveOk) ok = false;
 
       if (!ok) setMensaje('Revisa los campos marcados.', 'error');
       return ok;
@@ -499,7 +509,8 @@
           tipo: 'Asistencia',
           documento: documento.value.trim(),
           sesion: sesion.value,
-          momento: momento.value
+          momento: momento.value,
+          clave: clave.value.trim()
         };
 
         const resultado = await enviarApi(datos);
@@ -520,7 +531,7 @@
 
     document.getElementById('btn-otra').addEventListener('click', function () {
       form.reset();
-      [documento, sesion, momento].forEach(function (el) { el.classList.remove('invalid'); });
+      [documento, sesion, momento, clave].forEach(function (el) { el.classList.remove('invalid'); });
       setMensaje('', '');
       form.style.display = '';
       exito.classList.remove('visible');
