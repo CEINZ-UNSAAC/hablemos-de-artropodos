@@ -31,6 +31,7 @@ Versión actual: **`index.html`** con el formulario de asistencia y **`formulari
 Las inscripciones están **reabiertas** en `formulario.html`; `index.html` mantiene el formulario de asistencia. `inscripcion-cerrada.html` queda como respaldo del formulario original.
 
 - El evento es **gratuito**. Inscríbete en `formulario.html` y registra tu asistencia en `index.html`.
+- En `index.html` hay un botón **“Ir al formulario de inscripción”** que lleva a `formulario.html`.
 - Sesiones: **17 de diciembre** y **18 de diciembre** (en ese orden).
 - Registros permitidos:
   - **17 de diciembre:** Inicio (14:00-15:00), Medio (16:30-17:30) y Final (19:00-20:00).

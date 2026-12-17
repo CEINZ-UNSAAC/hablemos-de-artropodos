@@ -300,7 +300,24 @@
     /* ---------- Aviso del evento ---------- */
     .aviso { line-height: 1.55; }
     .aviso strong { color: var(--ink); }
-    .aviso a { color: #bfdbfe; text-decoration: underline; }
+    .btn-inscripcion {
+      display: inline-block;
+      width: auto;
+      margin: 0 0 18px;
+      padding: .8rem 1.2rem;
+      border: 1px solid rgba(147, 197, 253, .55);
+      border-radius: 999px;
+      background: rgba(29, 78, 216, .32);
+      color: #dbeafe;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(2, 8, 20, .35);
+    }
+    .btn-inscripcion:hover {
+      background: rgba(29, 78, 216, .5);
+      border-color: #bfdbfe;
+      color: #fff;
+    }
 
     /* ---------- Pie de página / organiza y colaboradores ---------- */
     .pie {
@@ -364,7 +381,8 @@
     <div class="card">
       <h1>Hablemos de Artrópodos - Experiencias, Avances y Retos</h1>
       <p class="subtitle">Registro de asistencia</p>
-      <p class="aviso"><strong>Evento gratuito.</strong> Inscripciones abiertas: si aún no te registraste, usa <a href="formulario.html">el formulario de inscripción</a>. Registra tu asistencia con tu documento, la fecha de la sesión y la clave que te den en el evento. El registro abre 10 minutos antes de cada horario; si te registras tarde, quedará marcado como tal. :V</p>
+      <p class="aviso"><strong>Evento gratuito.</strong> Inscripciones abiertas: si aún no te registraste, usa el botón de abajo. Registra tu asistencia con tu documento, la fecha de la sesión y la clave que te den en el evento. El registro abre 10 minutos antes de cada horario; si te registras tarde, quedará marcado como tal. :V</p>
+      <a class="btn-inscripcion" href="formulario.html">Ir al formulario de inscripción</a>
 
       <div id="pantalla-exito" class="exito">
         <h2>Asistencia registrada</h2>
