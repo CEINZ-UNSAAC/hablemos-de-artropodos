@@ -29,14 +29,19 @@ Versión actual: **`index.html`** con el formulario de asistencia (inscripciones
 Las inscripciones están **cerradas**; en `index.html` solo queda el formulario de asistencia. La copia del formulario de inscripción se guardó en `inscripcion-cerrada.html` para referencia.
 
 - El evento es **gratuito** y la asistencia se registra por este medio.
-- Sesiones: **17 (hoy)** y **18 (mañana)**. Momento: **Inicio** o **Final**.
+- Sesiones: **17 de diciembre** y **18 de diciembre** (en ese orden).
+- Registros permitidos:
+  - **17 de diciembre:** Inicio (14:00-15:00), Medio (16:30-17:30) y Final (19:00-20:00).
+  - **18 de diciembre:** Inicio (07:30-08:30) y Final (13:00-13:30).
 - Se pide **clave de asistencia**; se valida contra la hoja `Claves` (8 claves de insectos) en el servidor.
 - Claves iniciales: 3 para el 17 (`AXM71V`, `QRJ42D`, `ZPT95K`), 3 para el 18 (`TKF38B`, `JWN64M`, `VDS27R`) y 2 comodines (`CYR50L`, `MPH83N`).
+- Para crear la hoja: ejecuta `configurarHojaClaves()` en Apps Script (o `clasp run configurarHojaClaves`). Devuelve la URL de la hoja para editar las claves.
 - Para cambiar claves: edita la hoja `Claves` en el Google Sheet y vuelve a implementar la Web App.
 - La hora la registra el servidor (Apps Script), no el navegador.
 - Se valida que el documento exista en la hoja `Inscripciones`; si no, muestra error.
 - Se evitan duplicados: mismo documento + sesión + momento solo se guarda una vez.
 - Proyecto Apps Script: `1LAB6vEgFxLsY6HHltrrPqrPc6aBslJFDT8GzFTIfnfCJaQKM4LMv_PCG`.
+- Implementación activa: `@9` (`asistencia-claves-2026-12-17`). URL `/exec` ya actualizada en `index.html`.
 
 ## Evento
 
@@ -87,6 +92,7 @@ const CONFIG = {
    - Acceso: según tu caso (para formulario público estático, normalmente “Cualquier persona”).
 5. Copia la URL terminada en `/exec` y ponla en `index.html`.
 6. Si cambias el código, crea una nueva implementación/versión para que `/exec` use el código nuevo.
+7. Para crear/ver la hoja `Claves`, abre en el navegador: `<URL>/exec?accion=configurarClaves`.
 
 ## Hoja de cálculo
 
@@ -114,7 +120,7 @@ El backend crea/valida la hoja `Claves` con estos encabezados:
 
 `Clave, Sesion, Momento, Estado`
 
-Si `Sesion` o `Momento` están vacíos, la clave sirve para cualquier sesión/momento. `Estado` en `Inactiva` la deshabilita. El código la llena la primera vez con las 8 claves de insectos.
+Si `Sesion` o `Momento` están vacíos, la clave sirve para cualquier sesión/momento. `Estado` en `Inactiva` la deshabilita. El código la llena la primera vez con las 8 claves de insectos. Si no aparece la hoja, ejecuta `configurarHojaClaves()` desde Apps Script o con `clasp run configurarHojaClaves`; la función crea la hoja y devuelve su URL.
 
 ## Envío de asistencia
 

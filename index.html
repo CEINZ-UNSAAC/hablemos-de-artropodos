@@ -360,17 +360,16 @@
             <label for="sesion">Sesión</label>
             <select id="sesion" name="sesion" required>
               <option value="">Seleccione</option>
-              <option value="17">17 — Hoy</option>
-              <option value="18">18 — Mañana</option>
+              <option value="17">17 de diciembre</option>
+              <option value="18">18 de diciembre</option>
             </select>
           </div>
           <div class="field">
-            <label for="momento">Momento</label>
+            <label for="momento">Registro</label>
             <select id="momento" name="momento" required>
               <option value="">Seleccione</option>
-              <option value="Inicio">Inicio</option>
-              <option value="Final">Final</option>
             </select>
+            <div class="help" id="horarios"></div>
           </div>
           <div class="field full">
             <label for="clave">Clave de asistencia</label>
@@ -440,7 +439,7 @@
   <script>
     // Reemplaza con la URL /exec de tu Web App de Google Apps Script.
     // Nota: no me pagaron lo suficiente para poner la clave aquí :V
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwpG72SBHDh9y8xKhXLiE45b0QQzouPqshZeUYJoosLIX_OFgGux6pO5q40trNoBEwb/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzNMtLVChb8EZdIwzw1e9OOPC0mVlmzDoufVV1BN2byApDa1VG3FP7PyfLp60fm2rll/exec';
 
     const form = document.getElementById('form-asistencia');
     const mensaje = document.getElementById('mensaje');
@@ -449,7 +448,37 @@
     const documento = document.getElementById('documento');
     const sesion = document.getElementById('sesion');
     const momento = document.getElementById('momento');
+    const horarios = document.getElementById('horarios');
     const clave = document.getElementById('clave');
+
+    const MOMENTOS_POR_SESION = {
+      '17': [
+        ['Inicio', 'Inicio · 14:00 a 15:00'],
+        ['Medio', 'Medio · 16:30 a 17:30'],
+        ['Final', 'Final · 19:00 a 20:00']
+      ],
+      '18': [
+        ['Inicio', 'Inicio · 07:30 a 08:30'],
+        ['Final', 'Final · 13:00 a 13:30']
+      ]
+    };
+
+    function actualizarMomentos() {
+      const opciones = MOMENTOS_POR_SESION[sesion.value] || [];
+      const seleccionActual = momento.value;
+      momento.innerHTML = '<option value="">Seleccione</option>' + opciones.map(function (m) {
+        return '<option value="' + m[0] + '">' + m[1] + '</option>';
+      }).join('');
+      if (opciones.some(function (m) { return m[0] === seleccionActual; })) {
+        momento.value = seleccionActual;
+      }
+      horarios.textContent = opciones.length
+        ? 'Horarios: ' + opciones.map(function (m) { return m[1]; }).join(' · ')
+        : 'Selecciona una sesión para ver los horarios.';
+    }
+
+    sesion.addEventListener('change', actualizarMomentos);
+    actualizarMomentos();
 
     function setMensaje(texto, tipo) {
       mensaje.textContent = texto || '';
@@ -485,7 +514,8 @@
       marcar(sesion, !sesionOk);
       if (!sesionOk) ok = false;
 
-      const momentoOk = ['Inicio', 'Final'].includes(momento.value);
+      const permitidos = (MOMENTOS_POR_SESION[sesion.value] || []).map(function (m) { return m[0]; });
+      const momentoOk = permitidos.includes(momento.value);
       marcar(momento, !momentoOk);
       if (!momentoOk) ok = false;
 
@@ -532,6 +562,7 @@
     document.getElementById('btn-otra').addEventListener('click', function () {
       form.reset();
       [documento, sesion, momento, clave].forEach(function (el) { el.classList.remove('invalid'); });
+      actualizarMomentos();
       setMensaje('', '');
       form.style.display = '';
       exito.classList.remove('visible');
