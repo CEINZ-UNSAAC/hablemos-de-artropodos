@@ -300,6 +300,7 @@
     /* ---------- Aviso del evento ---------- */
     .aviso { line-height: 1.55; }
     .aviso strong { color: var(--ink); }
+    .aviso a { color: #bfdbfe; text-decoration: underline; }
 
     /* ---------- Pie de página / organiza y colaboradores ---------- */
     .pie {
@@ -363,7 +364,7 @@
     <div class="card">
       <h1>Hablemos de Artrópodos - Experiencias, Avances y Retos</h1>
       <p class="subtitle">Registro de asistencia</p>
-      <p class="aviso"><strong>Evento gratuito.</strong> Inscripciones cerradas. Registra tu asistencia con tu documento, la fecha de la sesión y la clave que te den en el evento. El registro abre 10 minutos antes de cada horario; si te registras tarde, quedará marcado como tal. :V</p>
+      <p class="aviso"><strong>Evento gratuito.</strong> Inscripciones abiertas: si aún no te registraste, usa <a href="formulario.html">el formulario de inscripción</a>. Registra tu asistencia con tu documento, la fecha de la sesión y la clave que te den en el evento. El registro abre 10 minutos antes de cada horario; si te registras tarde, quedará marcado como tal. :V</p>
 
       <div id="pantalla-exito" class="exito">
         <h2>Asistencia registrada</h2>
@@ -402,7 +403,7 @@
 
         <div class="actions">
           <div class="voltage-button voltage-enviar btn-asistencia-destacado">
-            <button type="submit" id="btn-enviar" class="btn-asistencia">✅ Registrar asistencia</button>
+            <button type="submit" id="btn-enviar" class="btn-asistencia">Registrar asistencia</button>
             <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234.6 61.3" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <filter id="volt-glow-enviar">
                 <feGaussianBlur class="blur" result="coloredBlur" stdDeviation="2"></feGaussianBlur>
@@ -462,7 +463,7 @@
   <script>
     // Reemplaza con la URL /exec de tu Web App de Google Apps Script.
     // Nota: no me pagaron lo suficiente para poner la clave aquí :V
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyVJci9JaEV08FjyjbO4x0n03__5uswmEECvZgGrbTtxyc0ShM7aILvj9mV-OMLZAA6/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzPlPMg5S0N5hohetIYJGGZdM3UZVAQ2Q9o36KCO2f4LP38LsIH31l_n4OlA0uksMI/exec';
 
     const form = document.getElementById('form-asistencia');
     const mensaje = document.getElementById('mensaje');
@@ -583,7 +584,7 @@
         setMensaje('Error: ' + err.message, 'error');
       } finally {
         btnEnviar.disabled = false;
-        btnEnviar.textContent = '✅ Registrar asistencia';
+        btnEnviar.textContent = 'Registrar asistencia';
       }
     });
 

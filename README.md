@@ -1,13 +1,14 @@
 # Hablemos de Artrópodos — Asistencia
 
-Versión actual: **`index.html`** con el formulario de asistencia (inscripciones cerradas) + **5 archivos `.gs`** (backend en Google Apps Script). El formulario de inscripción se conserva en `inscripcion-cerrada.html`.
+Versión actual: **`index.html`** con el formulario de asistencia y **`formulario.html`** con el formulario de inscripción (reabierto) + **5 archivos `.gs`** (backend en Google Apps Script). `inscripcion-cerrada.html` se conserva solo como respaldo.
 
 ## Archivos
 
 ```
 09_Hablemos_de_Artropodos/
 ├── index.html                  # Registro de asistencia (HTML + CSS + JS)
-├── inscripcion-cerrada.html    # Copia del formulario de inscripción (cerrado)
+├── formulario.html             # Inscripción abierta (formulario anterior)
+├── inscripcion-cerrada.html    # Respaldo del formulario de inscripción
 ├── fondo.jpg                   # Fondo vertical (imagen del evento)
 ├── logo.png                    # Logo horizontal
 ├── favicon.png                 # Favicon con el logo negro de CEINZ
@@ -27,9 +28,9 @@ Versión actual: **`index.html`** con el formulario de asistencia (inscripciones
 
 ## Asistencia
 
-Las inscripciones están **cerradas**; en `index.html` solo queda el formulario de asistencia. La copia del formulario de inscripción se guardó en `inscripcion-cerrada.html` para referencia.
+Las inscripciones están **reabiertas** en `formulario.html`; `index.html` mantiene el formulario de asistencia. `inscripcion-cerrada.html` queda como respaldo del formulario original.
 
-- El evento es **gratuito** y la asistencia se registra por este medio.
+- El evento es **gratuito**. Inscríbete en `formulario.html` y registra tu asistencia en `index.html`.
 - Sesiones: **17 de diciembre** y **18 de diciembre** (en ese orden).
 - Registros permitidos:
   - **17 de diciembre:** Inicio (14:00-15:00), Medio (16:30-17:30) y Final (19:00-20:00).
@@ -43,7 +44,7 @@ Las inscripciones están **cerradas**; en `index.html` solo queda el formulario 
 - Se evitan duplicados: mismo documento + sesión + momento solo se guarda una vez.
 - El registro se abre 10 minutos antes de cada horario. Si pasan 15 minutos desde el inicio, el registro se guarda como **tarde**; si ya pasaron 30 minutos desde el fin, el registro se cierra. Solo se acepta la fecha de la sesión elegida (17 o 18 de diciembre de 2026).
 - Proyecto Apps Script: `1LAB6vEgFxLsY6HHltrrPqrPc6aBslJFDT8GzFTIfnfCJaQKM4LMv_PCG`.
-- Implementación activa: `@13` (`asistencia-clave-horario-v2-2026-12-17`). URL `/exec` ya actualizada en `index.html`.
+- Implementación activa: `@14` (`inscripcion-abierta-asistencia-2026-12-17`). URL `/exec` ya actualizada en `index.html` y `formulario.html`.
 
 ## Evento
 
@@ -106,7 +107,7 @@ No se guardan comprobantes ni vouchers.
 
 ## Consulta
 
-El backend acepta `{ "tipo": "Consulta", "documento": "..." }` en el mismo `API_URL` y busca la última fila cuyo documento coincida (acepta el número o el formato guardado, ej. `DNI: 12345678`). La sección visible de consulta se retiró del `index.html` al cerrar inscripciones.
+El backend acepta `{ "tipo": "Consulta", "documento": "..." }` en el mismo `API_URL` y busca la última fila cuyo documento coincida (acepta el número o el formato guardado, ej. `DNI: 12345678`). La sección visible de consulta está en `formulario.html`.
 
 ## Hoja de asistencias
 
@@ -123,6 +124,14 @@ El backend crea/valida la hoja `Claves` con estos encabezados:
 `Clave, Sesion, Momento, Estado`
 
 Si `Sesion` o `Momento` están vacíos, la clave sirve para cualquier sesión/momento. `Estado` en `Inactiva` la deshabilita. El código la llena la primera vez con las 8 claves de insectos. Si no aparece la hoja, ejecuta `configurarHojaClaves()` desde Apps Script o con `clasp run configurarHojaClaves`; la función crea la hoja y devuelve su URL.
+
+## Envío de inscripción
+
+`formulario.html` envía `POST` con:
+
+```json
+{ "tipo": "Participante", "apellidosNombres": "García López, Juan Carlos", "dni": "DNI: 12345678", "correo": "correo@ejemplo.com", "afiliacion": "UNSAAC", "procedencia": "Perú", "rol": "Estudiante" }
+```
 
 ## Envío de asistencia
 
