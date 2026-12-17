@@ -36,12 +36,12 @@ Las inscripciones están **cerradas**; en `index.html` solo queda el formulario 
 - Se pide **clave de asistencia**; se valida contra la hoja `Claves` (8 claves de insectos) en el servidor.
 - Claves iniciales: 3 para el 17 (`AXM71V`, `QRJ42D`, `ZPT95K`), 3 para el 18 (`TKF38B`, `JWN64M`, `VDS27R`) y 2 comodines (`CYR50L`, `MPH83N`).
 - Para crear la hoja: ejecuta `configurarHojaClaves()` en Apps Script (o `clasp run configurarHojaClaves`). Devuelve la URL de la hoja para editar las claves.
-- Para cambiar claves: edita la hoja `Claves` en el Google Sheet y vuelve a implementar la Web App.
+- Para cambiar claves: edita la hoja `Claves` en el Google Sheet; no necesitas nueva implementación si solo cambias valores.
 - La hora la registra el servidor (Apps Script), no el navegador.
 - Se valida que el documento exista en la hoja `Inscripciones`; si no, muestra error.
 - Se evitan duplicados: mismo documento + sesión + momento solo se guarda una vez.
 - Proyecto Apps Script: `1LAB6vEgFxLsY6HHltrrPqrPc6aBslJFDT8GzFTIfnfCJaQKM4LMv_PCG`.
-- Implementación activa: `@9` (`asistencia-claves-2026-12-17`). URL `/exec` ya actualizada en `index.html`.
+- Implementación activa: `@10` (`asistencia-claves-final-2026-12-17`). URL `/exec` ya actualizada en `index.html`.
 
 ## Evento
 
